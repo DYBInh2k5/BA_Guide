@@ -25,6 +25,7 @@ erDiagram
     string email
     int party_size
     string status
+    string note
     datetime created_at
   }
   RESERVATION_STATUS_HISTORY {
@@ -47,6 +48,26 @@ erDiagram
 Một Reservation thuộc một slot, còn một slot có thể có nhiều reservation. Lịch sử tách riêng để giữ được mọi chuyển trạng thái, thay vì ghi đè trạng thái cũ. `changed_by_staff_id` để trống cho sự kiện do hệ thống tạo; trong mô hình thật cần phân biệt rõ actor hệ thống và nhân viên.
 
 **Đọc cardinality history đúng cách:** `RESERVATION ||--o{ RESERVATION_STATUS_HISTORY` nghĩa là mỗi history row thuộc đúng một reservation, còn một reservation có thể có 0 hoặc nhiều history rows trong cấu trúc dữ liệu. Đây chưa tự đảm bảo invariant nghiệp vụ “reservation mới thành công phải có event khởi tạo `PENDING`”; UC-01 hiện yêu cầu ghi event đó. Nếu invariant này phải luôn đúng, cần chốt cách xử lý khi một trong hai thao tác ghi thất bại, transaction/retry/reconciliation và expected outcome với Product/Engineering/QA. Chỉ đổi ký hiệu ERD sang 1..many không khiến database tự đảm bảo có history ngay lúc tạo reservation; hãy phân biệt cardinality, constraint vật lý và hành vi nghiệp vụ.
+
+### Data dictionary — schema SQLite thực hành
+
+Bảng dưới đây mô tả các field trong [Reservation-Practice.sql](./Reservation-Practice.sql), không phải data contract đã được duyệt cho hệ thống thật. `NOT NULL`, `CHECK`, unique key và FK là constraint của fixture SQL; chúng không tự chứng minh business owner đã phê duyệt ý nghĩa nghiệp vụ.
+
+| Entity.field | Ý nghĩa trong fixture | Constraint hiện có | Cần xác nhận trước khi dùng thật |
+|---|---|---|---|
+| `availability_slot.start_at` | Thời điểm bắt đầu slot | `TEXT NOT NULL UNIQUE`; seed dùng ISO 8601 có offset | Time zone chuẩn, thời lượng slot, cách xử lý đổi giờ/DST và nguồn lịch |
+| `availability_slot.capacity` | Ngưỡng được dùng làm số ghế trong view | `INTEGER NOT NULL`, không âm | Đơn vị capacity, cách tính bàn ghép/walk-in và owner nguồn chuẩn |
+| `availability_slot.is_open` | Cờ slot đang nhận yêu cầu trong mock | `INTEGER` 0/1 | Ai/điều gì đóng slot; lịch mở/đóng hiệu lực theo ngày nào |
+| `reservation.reservation_code` | Mã tham chiếu reservation | `TEXT NOT NULL UNIQUE` | Có hiển thị cho khách không; không mặc định đây là thông tin xác thực để tra cứu |
+| `reservation.party_size` | Số khách trong yêu cầu | `INTEGER NOT NULL CHECK > 0` | Giới hạn tối đa và quan hệ với capacity/ghế; không tự suy ra capacity unit |
+| `reservation.status` | Trạng thái hiện tại | Giá trị giới hạn bởi `CHECK` | Transition hợp lệ, actor có quyền, thời điểm giữ/nhả chỗ; danh sách trạng thái là fixture |
+| `reservation.customer_name`, `phone`, `email` | Thông tin liên hệ trong fixture | Tên bắt buộc; ít nhất phone hoặc email; hai kênh có thể cùng tồn tại | Mục đích, field tối thiểu cần thu, người được xem, masking và thời hạn lưu theo policy owner |
+| `reservation.note` | Ghi chú tùy chọn | Có thể `NULL`, không có giới hạn độ dài trong fixture | Có thật sự cần thu không; nội dung có thể chứa dữ liệu nhạy cảm, nên cần giới hạn, quyền xem và retention |
+| `reservation.created_at` | Thời điểm tạo reservation | `TEXT NOT NULL`; seed dùng ISO 8601 offset | Time zone lưu/hiển thị, độ chính xác và nguồn timestamp |
+| `reservation_status_history.old_status/new_status` | Trạng thái trước/sau của event | `old_status` có thể `NULL`; `new_status` bắt buộc, cả hai bị giới hạn giá trị | Event khởi tạo, transition hợp lệ, thứ tự event và xử lý khi ghi history lỗi |
+| `reservation_status_history.changed_by_staff_id` | Staff tham gia thay đổi; `NULL` dùng cho event khởi tạo trong seed | FK có thể `NULL` | Cách biểu diễn actor hệ thống, quyền actor và audit identity |
+
+`reservation.note` được thêm vào ERD vì đã có trong schema SQL; điều đó chỉ đồng bộ mô hình bài tập, không phải quyết định thêm field cho sản phẩm. Nếu field không có mục đích được xác nhận, BA nên đưa vào open question/change review thay vì mặc định giữ dữ liệu vì schema đã có.
 
 Mở [Reservation-Practice.sql](./Reservation-Practice.sql) để xem schema SQLite, khóa, ràng buộc, index, view tính sức chứa và dữ liệu hoàn toàn giả lập. Quy tắc mẫu đang tính cả PENDING và CONFIRMED vào số chỗ đã dùng; cần xác nhận với stakeholder. Với cơ sở dữ liệu thực, cần xử lý cập nhật sức chứa nguyên tử khi có nhiều yêu cầu đồng thời.
 
