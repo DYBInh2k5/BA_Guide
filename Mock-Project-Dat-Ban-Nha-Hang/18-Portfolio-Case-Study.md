@@ -74,7 +74,7 @@ Khi biến case study thành hồ sơ ứng tuyển, chỉ ghi “tôi đã làm
 
 ## Bài học từ dữ liệu mô phỏng
 
-Workbook tạo 56 ngày baseline và 56 ngày pilot giả lập. Công thức cho kết quả SLA 83,3% → 92,6%; duplicate incident rate 3,05% → 1,52% (giảm tương đối khoảng 50,1%); show-up 78,5% → 80,5%. Đây **chỉ là minh họa cách tính**, không chứng minh sản phẩm đạt lợi ích. Trước khi kết luận thực tế cần dữ liệu đã xác thực, định nghĩa nhất quán, kiểm tra chất lượng và xem xét mùa vụ/nhân sự/kênh.
+Workbook tạo 56 ngày baseline và 56 ngày pilot giả lập. Công thức cho kết quả SLA 83,3% → 92,6%; số sự cố trùng trên mỗi 100 yêu cầu online giảm từ 3,05 xuống 1,52 (giảm tương đối khoảng 50,1%); show-up 78,5% → 80,5%. Đây là event rate (số sự cố / số yêu cầu), **không đồng nghĩa với tỷ lệ yêu cầu bị ảnh hưởng** nếu chưa biết mỗi sự cố liên quan bao nhiêu request. Dữ liệu tổng hợp trong workbook không cho thấy liên kết đó, nên định nghĩa và cách dùng metric vẫn cần Operations/Product xác nhận. Các số liệu **chỉ minh họa cách tính**, không chứng minh sản phẩm đạt lợi ích. Trước khi kết luận thực tế cần dữ liệu đã xác thực, định nghĩa nhất quán, kiểm tra chất lượng và xem xét mùa vụ/nhân sự/kênh.
 
 ### Lát cắt bổ sung — chất lượng metric xác nhận đã nhận
 
