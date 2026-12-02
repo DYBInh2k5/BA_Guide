@@ -21,7 +21,7 @@ Bảng dưới phản ánh hồ sơ **đang có trong case study giả lập**, 
 | FR-07: tra cứu | US-04, RES-04 / UC-03 | Staff queue filters; API/data query | UAT-09 search/filter + authorization | Thời gian tìm/queue aging chưa có baseline |
 | FR-08: hủy | US-05 / UC-05 | Chính sách và trạng thái chưa đặc tả | Chưa cam kết test; AC chưa viết | Ngoài MVP tạm thời; trace gap có chủ đích đến khi policy được chốt |
 | NFR-01: performance | liên quan UC-01 / RES-01A–C | API/browser, sequence và load profile | Performance/load test chưa có; “3 giây” thiếu percentile, điểm đo, tải | Không tuyên bố pass; cần target, owner, test evidence |
-| NFR-02: staff access | US-04/US-02 / UC-02/03 | Role matrix chưa đầy đủ; auth/API/UI | UAT-09 có check quyền ở mức nghiệp vụ; cần negative authorization/security tests | Chỉ yêu cầu đăng nhập chưa bao phủ least privilege |
+| NFR-02: staff access | US-04/US-02 / UC-02/03 | Role matrix trong [phiếu UAT](./55-Postman-UAT-Execution-Worksheet.md) chưa đầy đủ; auth/API/UI | UAT-09 kiểm tra quyền ở mức nghiệp vụ; AUTHZ-01 kiểm tra nhân viên đã đăng nhập nhưng thiếu quyền từ chối; cần role/API contract và negative authorization/security tests | AUTHZ-01 hiện `Blocked`: mock chưa hỗ trợ actor thiếu permission; sau khi có fixture, lưu response đã khử token và đối chiếu state/history trước–sau; chỉ yêu cầu đăng nhập chưa bao phủ least privilege |
 | NFR-03: status audit | US-02/RES-07 / UC-02 | Reservation history/data model + sequence | UAT-06/07/10; đối chiếu actor/state/time | Auditability; retention/timezone/immutability cần xác nhận |
 | NFR-04: data protection | US-01/02/04 | Contact data, access, retention và log | Chưa có privacy/security acceptance suite | Chỉ dùng data giả trong lab; policy và retention chưa chốt |
 
