@@ -113,6 +113,25 @@ Không cần hoàn thiện quy trình bằng cách đoán. Một draft có open 
 ## Bài tập của bạn
 Tạo sơ đồ `09-Reservation-As-Is.drawio` rồi gửi ảnh chụp hoặc mô tả các pools, lanes, gateway và message flows. Mình sẽ review tính đúng notation, tính đầy đủ và những chỗ đang biến giả định thành fact.
 
+## Guided review: To-Be gửi và xử lý yêu cầu
+
+Mở [10-Reservation-To-Be.drawio](./10-Reservation-To-Be.drawio) trong diagrams.net. Đây là mô hình giả lập để học, không phải quy trình nhà hàng đã được xác nhận.
+
+- Pool Khách hàng gửi yêu cầu và nhận kết quả; pool Nhà hàng tách lane Hệ thống và Lễ tân.
+- Gateway “Dữ liệu hợp lệ?”, “Còn chỗ?” và “Quyết định?” chia luồng loại trừ; nhánh được gắn điều kiện.
+- Sau khi lễ tân xem xét, một nhánh đặt `CONFIRMED`, nhánh kia đặt `REJECTED`; hai nhánh nhập lại để ghi lịch sử và gửi kết quả.
+- Các nhánh không hợp lệ/hết chỗ báo kết quả cho khách và kết thúc; luồng được nhận vào kết thúc sau khi gửi kết quả.
+- Nét liền biểu diễn sequence flow trong pool; nét đứt biểu diễn message flow giữa Khách hàng và Nhà hàng.
+
+### Bài lab cá nhân
+
+1. Mở file và lưu bản sao `10-Reservation-To-Be-practice.drawio`.
+2. Tô dấu ba gateway, lần theo nhánh Có/Không hoặc Xác nhận/Từ chối, rồi kiểm tra mọi nhánh có điểm kết thúc hoặc hội tụ hợp lý.
+3. Tìm một quyết định đang là `Draft/TBD`, ghi ai cần xác nhận và bằng chứng cần xin; không sửa thành policy đã duyệt.
+4. Ghi một điều sơ đồ thể hiện được và một điều nó chưa chứng minh được.
+
+Lưu bản practice do bạn tự chỉnh cùng ngày và ghi chú thay đổi để làm evidence portfolio. File mẫu trong repo chỉ là tài liệu học tập, không chứng minh bạn đã thao tác diagrams.net.
+
 ### Tài liệu tham khảo chính thức
 - [BPMN 2.0 diagrams in draw.io](https://www.drawio.com/docs/diagram-types/bpmn-2-0/)
 - [Swimlane diagrams in draw.io](https://www.drawio.com/docs/diagram-types/swimlane-diagrams/)
