@@ -31,6 +31,22 @@ Thực hành vòng kiểm thử API ở vai trò BA: chuẩn bị test basis, ch
 
 Với `AUTHZ-01`, mock không có cách tạo tài khoản đã xác thực nhưng thiếu permission. Không chạy request thiếu header rồi dùng kết quả `401` để kết luận đã kiểm thử authorization; ghi rõ coverage gap và owner cần chốt role model/API contract.
 
+#### Đặc tả test case AUTHZ-01
+
+| Trường | Nội dung |
+|---|---|
+| Mục tiêu | Xác nhận nhân viên đã đăng nhập nhưng không có quyền quyết định không thể từ chối booking. |
+| Actor | Tài khoản nhân viên hợp lệ, thiếu permission `reservation.reject` (tên permission là placeholder, chờ Security/API xác nhận). |
+| Phạm vi dữ liệu | Booking `PENDING` thuộc đúng nhà hàng mà tài khoản có thể truy cập; dùng dữ liệu test, không dùng thông tin khách thật. |
+| Tiền điều kiện | Có booking test và tài khoản đã xác thực; lưu trạng thái cùng lịch sử ban đầu. Quyền của actor được xác minh từ cấu hình/fixture, không suy đoán từ UI. |
+| Thao tác | Gọi endpoint từ chối booking theo OpenAPI/API contract hiện hành, kèm thông tin xác thực của actor và lý do test nếu contract bắt buộc. |
+| Expected response | Request bị từ chối. HTTP status, error code và message: `TBD` tới khi API/Security chốt contract. |
+| Hậu điều kiện | Booking vẫn `PENDING`; không có sự kiện `REJECTED` hoặc quyết định từ chối được tạo. Hệ thống có thể ghi security log cho lần thử bị từ chối; log đó không được làm đổi trạng thái booking. |
+| Bằng chứng | Request/response đã che token; cấu hình role/permission hoặc xác nhận fixture; trạng thái trước/sau; lịch sử nghiệp vụ trước/sau; correlation ID nếu có. |
+| Kết quả hiện tại | `Blocked` — mock chưa hỗ trợ actor đã xác thực nhưng thiếu quyền. |
+
+**Cách suy luận hậu điều kiện:** đừng chỉ nhìn response 4xx. Đọc lại booking và lịch sử nghiệp vụ để xác nhận không có chuyển trạng thái. Phân biệt lịch sử nghiệp vụ với security log: một log “access denied” có thể được ghi để kiểm toán mà vẫn giữ nguyên booking ở `PENDING`. Khi contract cho phép, chạy thêm đối chứng bằng tài khoản có quyền để xác nhận endpoint và dữ liệu test hoạt động; đối chứng không thay thế AUTHZ-01.
+
 ### Workshop discovery — ma trận quyền truy cập
 
 Điền ma trận này cùng Product/Operations/Security trước khi chốt `AUTHZ-01`. `TBD` là câu hỏi cần quyết định, không có nghĩa mặc định là Deny hay Allow. Xác định rõ cả **actor**, **dữ liệu/phạm vi**, và **hành động**; không gộp quyền xem với quyền thay đổi trạng thái.
