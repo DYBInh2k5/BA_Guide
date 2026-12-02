@@ -14,10 +14,18 @@ node .\Mock-Project-Dat-Ban-Nha-Hang\run-reservation-sql.mjs
 
 Runner nạp schema và dữ liệu giả lập từ `Reservation-Practice.sql` vào database trong bộ nhớ, sau đó chạy nội dung trong `Reservation-SQL-Query.sql`. Nó chỉ chấp nhận một câu lệnh bắt đầu bằng `SELECT`; mỗi lần chạy lại bắt đầu từ fixture sạch. Cảnh báo Node.js cho biết `node:sqlite` còn experimental ở phiên bản này, không phải lỗi truy vấn.
 
+Để giữ nguyên truy vấn mẫu, hãy tạo một bản sao của `Reservation-SQL-Query.sql` trong thư mục làm việc của bạn rồi truyền đường dẫn file đó cho runner. Ví dụ, nếu bạn lưu bản sao thành `my-pending-query.sql` ngay tại thư mục gốc repo:
+
+```powershell
+node .\Mock-Project-Dat-Ban-Nha-Hang\run-reservation-sql.mjs .\my-pending-query.sql
+```
+
+Không truyền đường dẫn thì runner tiếp tục dùng `Reservation-SQL-Query.sql` mặc định. Runner in đường dẫn truy vấn đã đọc để bạn kiểm tra mình đang chạy đúng bản.
+
 ## Bài thực hành
 
 1. Ghi lại số dòng và `seats_remaining` của từng slot.
-2. Sửa `Reservation-SQL-Query.sql` thành truy vấn liệt kê `reservation_code`, `party_size`, `status` cho các yêu cầu `PENDING`; chạy lại runner.
+2. Tạo bản sao truy vấn mặc định, rồi viết truy vấn liệt kê `reservation_code`, `party_size`, `status` cho các yêu cầu `PENDING`; truyền bản sao đó cho runner như ví dụ trên.
 3. Thêm cột `start_at` bằng cách JOIN với `availability_slot`, rồi sắp xếp theo thời gian.
 4. Đổi bộ lọc sang `CONFIRMED`. So sánh số chỗ với kết quả ban đầu.
 5. Viết 2–3 câu: nếu `PENDING` không giữ chỗ thì còn chỗ theo giả định nào? Ai có thẩm quyền xác nhận quy tắc đó? Dữ liệu fixture chưa thể chứng minh điều gì về nhà hàng thật?
