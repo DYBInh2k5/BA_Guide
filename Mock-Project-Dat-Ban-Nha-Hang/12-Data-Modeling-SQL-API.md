@@ -46,6 +46,8 @@ erDiagram
 
 Một Reservation thuộc một slot, còn một slot có thể có nhiều reservation. Lịch sử tách riêng để giữ được mọi chuyển trạng thái, thay vì ghi đè trạng thái cũ. `changed_by_staff_id` để trống cho sự kiện do hệ thống tạo; trong mô hình thật cần phân biệt rõ actor hệ thống và nhân viên.
 
+**Đọc cardinality history đúng cách:** `RESERVATION ||--o{ RESERVATION_STATUS_HISTORY` nghĩa là mỗi history row thuộc đúng một reservation, còn một reservation có thể có 0 hoặc nhiều history rows trong cấu trúc dữ liệu. Đây chưa tự đảm bảo invariant nghiệp vụ “reservation mới thành công phải có event khởi tạo `PENDING`”; UC-01 hiện yêu cầu ghi event đó. Nếu invariant này phải luôn đúng, cần chốt cách xử lý khi một trong hai thao tác ghi thất bại, transaction/retry/reconciliation và expected outcome với Product/Engineering/QA. Chỉ đổi ký hiệu ERD sang 1..many không khiến database tự đảm bảo có history ngay lúc tạo reservation; hãy phân biệt cardinality, constraint vật lý và hành vi nghiệp vụ.
+
 Mở [Reservation-Practice.sql](./Reservation-Practice.sql) để xem schema SQLite, khóa, ràng buộc, index, view tính sức chứa và dữ liệu hoàn toàn giả lập. Quy tắc mẫu đang tính cả PENDING và CONFIRMED vào số chỗ đã dùng; cần xác nhận với stakeholder. Với cơ sở dữ liệu thực, cần xử lý cập nhật sức chứa nguyên tử khi có nhiều yêu cầu đồng thời.
 
 Luyện KPI và kiểm tra cohort trong [lab SQL tỷ lệ khách đến](./58-Attendance-Rate-SQL-Practice.md) với fixture riêng; schema reservation gốc chưa lưu outcome check-in.
