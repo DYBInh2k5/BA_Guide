@@ -121,6 +121,7 @@ Mở [10-Reservation-To-Be.drawio](./10-Reservation-To-Be.drawio) trong diagrams
 - Gateway “Dữ liệu hợp lệ?”, “Còn chỗ?” và “Quyết định?” chia luồng loại trừ; nhánh được gắn điều kiện.
 - Sau khi lễ tân xem xét, một nhánh đặt `CONFIRMED`, nhánh kia đặt `REJECTED`; hai nhánh nhập lại để ghi lịch sử và gửi kết quả.
 - Các nhánh không hợp lệ/hết chỗ báo kết quả cho khách và kết thúc; luồng được nhận vào kết thúc sau khi gửi kết quả.
+- Authorization/invalid-transition path của thao tác staff hiện chưa được vẽ; role được xem queue có thể khác role được đổi state. Khi review, ghi gap này và truy tới BRULE-04/NFR-02, role matrix, sequence/API contract và UAT negative case; không suy ra hai quyền giống nhau.
 - Nét liền biểu diễn sequence flow trong pool; nét đứt biểu diễn message flow giữa Khách hàng và Nhà hàng.
 
 ### Bài lab cá nhân

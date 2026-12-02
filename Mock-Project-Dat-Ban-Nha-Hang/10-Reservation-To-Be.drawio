@@ -166,8 +166,8 @@
         <mxCell id="msgNoCapacity" value="Slot không khả dụng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="noCapacity" target="cWait">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="Case study giả lập — rule đều là Draft/TBD; cần stakeholder chốt giờ, capacity, PENDING hold, quyền xử lý, trạng thái confirm/reject và thông báo." style="shape=note;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="850" width="800" height="60" as="geometry" />
+        <mxCell id="note" value="Case study giả lập — rule đều là Draft/TBD. Cần chốt giờ, capacity, PENDING hold, quyền xem queue/quyền đổi state, trạng thái confirm/reject và thông báo. Authorization/invalid-transition path chưa được vẽ; kỳ vọng không đổi state nếu bị từ chối, cần xác nhận role model và API contract." style="shape=note;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="850" width="1200" height="70" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
