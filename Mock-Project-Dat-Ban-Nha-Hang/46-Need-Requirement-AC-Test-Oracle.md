@@ -85,6 +85,55 @@ Need/source → CR → requirement ID/status → approved AC/rule → test condi
 
 Chọn một trong các condition: opt-out, provider timeout, callback lặp, sai số điện thoại. Nếu rule/expected chưa có nguồn, ghi `Blocked/Open`; không tự điền kết quả thành công hoặc lỗi theo suy đoán.
 
+## Bài tập 3 — AC cho yêu cầu gửi trùng
+
+Liên hệ với UC-01, luồng A4 trong bài 13. Hiện case chỉ nói “hỏi về idempotency”; chưa có chính sách được stakeholder duyệt. Hãy viết AC để hệ thống không tạo hai yêu cầu khi cùng một lần gửi được retry.
+
+### Phần người học tự điền
+
+Chọn và ghi rõ các giả định trước khi viết:
+
+```text
+Định nghĩa “cùng một lần gửi”:
+Khoảng thời gian nhận diện retry:
+Kết quả trả về cho lần retry:
+Nguồn/owner cần xác nhận:
+```
+
+Viết ít nhất hai scenario Given/When/Then:
+
+```text
+Scenario 1 — retry trong khoảng đã chọn
+Given ...
+When ...
+Then ...
+
+Scenario 2 — request khác không bị gộp nhầm
+Given ...
+When ...
+Then ...
+```
+
+### Đáp án mẫu để tự đối chiếu — chỉ là giả định học tập
+
+**Giả định:** client tạo một `submissionKey` duy nhất cho mỗi lần khách chủ động gửi; mọi retry của cùng lần gửi dùng lại key đó; key có hiệu lực 24 giờ. Đây là lựa chọn ví dụ để luyện tập, không phải chính sách nhà hàng.
+
+**AC-1 — retry cùng key:** Given một yêu cầu hợp lệ với `submissionKey = K` đã được ghi nhận, When hệ thống nhận lại payload tương đương với cùng key K trong vòng 24 giờ, Then hệ thống không tạo reservation hoặc history event thứ hai, đồng thời trả lại cùng mã reservation và trạng thái hiện tại.
+
+**AC-2 — key dùng lại với payload khác:** Given key K đã được gắn với một payload, When hệ thống nhận payload khác đáng kể với cùng key K trong vòng 24 giờ, Then hệ thống không sửa reservation ban đầu và trả lỗi xung đột theo contract đã duyệt; nội dung lỗi/API status còn cần Product và Engineering xác nhận.
+
+**AC-3 — lần gửi mới:** Given khách chủ động tạo lần gửi mới với key mới, When payload hợp lệ được gửi, Then hệ thống đánh giá request như một lần gửi mới theo quy tắc capacity và duplicate booking đã duyệt. Key mới tự nó không chứng minh đây là booking khác; nếu cần phát hiện khách vô tình đặt cùng slot bằng hai key, đó là business rule riêng phải được hỏi.
+
+### Tự review như BA
+
+- Có phân biệt retry kỹ thuật với khách chủ động gửi lần mới không?
+- Có nêu rõ tiêu chí xác định cùng request và khoảng thời gian không?
+- Có kết quả quan sát được, dữ liệu cần kiểm tra và nguồn expected không?
+- Có nhận ra conflict khi cùng key nhưng payload khác không?
+- Đã đánh dấu giả định và owner cần duyệt chưa?
+
+Đạt bài luyện tập khi AC kiểm thử được và không biến giả định 24 giờ thành quy tắc thật. Để đưa vào portfolio, lưu bản bạn tự viết trước, sau đó ghi chú ngắn phần nào bạn sửa sau review; không ghi đáp án mẫu này là sản phẩm cá nhân.
+
 ## Bài tập phỏng vấn BA
 
 Trong review, hãy trả lời:
