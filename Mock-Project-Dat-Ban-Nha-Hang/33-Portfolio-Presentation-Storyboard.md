@@ -198,3 +198,59 @@ Nếu chưa tự sửa artifact nào, trả lời thẳng: “Tôi chưa thể n
 - Nói “đã test” khi chỉ viết test case mà chưa chạy.
 - Nói “thành thạo Jira/Figma/SQL” nhưng không chỉ ra task, artifact và evidence.
 - Nhận quyết định capacity, security hoặc architecture thay người có thẩm quyền/chuyên môn.
+
+## Phụ lục — Nội dung cho deck Figma Slides 6 slide
+
+Deck [BA Portfolio — Reservation Case Study Template](https://www.figma.com/slides/stRLPCYlJosQrHDzOmNfKd) là template riêng do trợ lý tạo. Lần quan sát gần nhất cho thấy slide 1–3 có nội dung, slide 4–6 còn trống; nội dung dưới đây là bản thảo để chuyển vào deck khi có quyền sửa. Toàn bộ case là giả lập, không phải bằng chứng người học đã tự làm.
+
+### Slide 4 — So sánh option trước khi chọn giải pháp
+
+**Thông điệp:** app đặt bàn chưa phải quyết định; cần so với phương án quy trình và pilot có kiểm soát.
+
+| Option | Có thể giúp gì | Cần kiểm chứng trước khi chấm |
+|---|---|---|
+| A. Chuẩn hóa quy trình và sổ theo dõi hiện có | Ít thay đổi công nghệ; có thể làm rõ bàn giao/status | Tần suất yêu cầu bị bỏ sót; cách tránh hai người cùng cập nhật; công sức theo ca |
+| B. Form tiếp nhận và queue cho nhân viên | Gom request và trạng thái vào một nơi | Kênh hiện dùng; quyền truy cập; tích hợp; ai quyết định capacity/PENDING |
+| C. Pilot vận hành có giới hạn trước khi đầu tư | Học về volume, exception và nhu cầu thật | Người sở hữu pilot; phạm vi/thời gian; guardrail; cách ghi actual và dừng pilot |
+
+**Không gán điểm hoặc tuyên bố option thắng:** hiện chưa có baseline, cost estimate hay stakeholder decision. Đánh giá các option theo outcome, rủi ro vận hành, privacy/access, feasibility, chi phí, khả năng đảo ngược và evidence còn thiếu.
+
+**Lời nói:** “Tôi chưa chọn app. Tôi sẽ xác minh quy trình và tần suất trước, rồi so sánh các option với người chịu trách nhiệm nghiệp vụ và vận hành.”
+
+### Slide 5 — Một lát trace có thể kiểm thử
+
+```text
+Need (draft): khách cần biết request đã được nhận và đang ở trạng thái nào
+  → FR-04 (draft): hiển thị reservation code và trạng thái sau submit hợp lệ
+  → AC (draft): response/UI có code và PENDING; không gọi là CONFIRMED
+  → Test design: gửi request giả lập hợp lệ, đối chiếu code/status trong response
+  → Evidence: actual còn trống cho tới khi người học tự chạy và lưu kết quả
+```
+
+- `FR-04` và ví dụ status trong repo là mẫu; policy cần owner xác nhận trước khi làm oracle chính thức.
+- Postman request `01 - Create reservation - valid request` kiểm tra mock theo response dự kiến `201`/`PENDING`; mock không phải production.
+- Mã trả về chỉ chứng minh request mock tạo record theo implementation hiện tại; không chứng minh bàn đã được giữ/xác nhận.
+
+**Lời nói:** “Tôi nối nhu cầu với requirement, AC và cách kiểm thử. Tôi giữ actual riêng để không biến ví dụ trong collection thành kết quả do mình chạy.”
+
+### Slide 6 — Quyết định còn mở và evidence cá nhân
+
+**Quyết định/open question trong case:**
+
+- `DEC-01`: `PENDING` có giữ capacity không, trong thời hạn nào, ai có thẩm quyền chốt?
+- `AUTHZ-01`: role nào được xem/confirm/reject? Mock hiện chưa mô hình hóa nhân viên đã đăng nhập nhưng thiếu permission.
+- Pilot (nếu có): outcome/guardrail, owner, nguồn actual và điều kiện dừng cần được xác định trước.
+
+**Ô evidence để người học tự điền:**
+
+```text
+Artifact/link + version:
+Ngày và phần việc tôi trực tiếp làm:
+Source/decision tôi dựa vào:
+Actual result và verdict (hoặc Not run/Blocked):
+Giới hạn và điều tôi sẽ làm tiếp:
+```
+
+Để trống ô evidence tới khi người học tự tạo artifact hoặc tự chạy lab. Không dùng slide mẫu, số liệu seed, hay output do trợ lý tạo để tự nhận kỹ năng cá nhân.
+
+**Lời nói:** “Tôi chỉ nhận phần mình đã trực tiếp làm và có thể mở bằng chứng. Các quyết định policy còn mở được ghi rõ owner cần xác nhận; kết quả mock không đại diện nhà hàng thật.”
