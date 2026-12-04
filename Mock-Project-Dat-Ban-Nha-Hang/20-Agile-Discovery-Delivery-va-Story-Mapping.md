@@ -56,6 +56,21 @@ Một story nhỏ nên tạo giá trị hoặc học được điều cụ thể
 
 Slicing cuối cần team review để không tách làm hỏng logic giao dịch. Cập nhật `03-Requirements-Backlog.md`, use case, sequence và UAT cùng lúc để giữ traceability.
 
+### Worked example — slice CR-02 theo bất định và giá trị
+
+CR-02 đề xuất tự xác nhận khi còn chỗ. Đây chưa phải story sẵn sàng build vì capacity unit, trạng thái giữ chỗ, nguồn authoritative và quyền quyết định còn mở. Slice theo thứ tự giúp học/ra quyết định sớm; không chia thành “frontend auto-confirm” và “backend auto-confirm” khi behavior nghiệp vụ chưa được chốt.
+
+| Slice | Loại work | Điều kiện hoàn tất có thể quan sát | Trạng thái / dependency |
+|---|---|---|---|
+| [DR-CAP-01 — thu evidence capacity](./65-Capacity-Data-Request-and-Quality-Checklist.md) | Discovery task | Data owner phản hồi source, scope/kênh/timezone; quality/coverage và limitation được ghi, hoặc blocker + owner/next action được lưu | Draft; chưa gửi/nhận dữ liệu thật |
+| DEC-01 / BRULE-02 | Business decision | Authority được xác nhận; ghi rule cho capacity unit, state occupancy, release/timeout, ngoại lệ, rationale, version/effective date | Open/TBD; không phải task BA tự approve |
+| Tinh chỉnh acceptance/test basis | Analysis + QA/Engineering refinement | AC map tới rule/version; T-CONC-03/04 có setup, concurrency approach, oracle và evidence cần quan sát | Có thể draft một phần; execution policy-dependent đang Blocked |
+| Auto-confirm candidate | Delivery story chỉ khi được duyệt | Hệ thống chỉ tự quyết trong đúng scope/rule đã duyệt; expected state, audit và fallback cho exception được định nghĩa trong AC | Chưa vào baseline; không tự giả định happy path hay threshold |
+
+**Nguyên tắc slicing:** task discovery tạo được learning, decision record đóng một uncertainty, delivery story tạo behavior kiểm chứng được. Nếu authority chọn không auto-confirm, slice feature được loại/hoãn theo disposition; discovery evidence và decision vẫn có giá trị, không cần biến thành code.
+
+Trace liên quan: [GitHub Issue #2 — CR-02](https://github.com/DYBInh2k5/BA_Guide/issues/2) → [phiếu DR-CAP-01](./65-Capacity-Data-Request-and-Quality-Checklist.md) → [DEC-01](./DEC-01-Capacity-Policy-Draft.md) → AC/test sau approval.
+
 ## 4. Event, artifact và cách BA cộng tác trong Scrum
 
 | Hoạt động | BA đóng góp | Đầu ra hữu ích | Câu hỏi cần giữ rõ |
