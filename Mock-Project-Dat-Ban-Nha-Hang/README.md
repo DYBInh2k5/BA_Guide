@@ -168,6 +168,7 @@ Bài tiếp theo sau BPMN: [từ quy trình đến yêu cầu có thể kiểm c
 - [53 — Thực hành ưu tiên backlog bằng Excel](./53-Backlog-Priority-Excel-Practice.md): tự lập luận priority cho C-02, ghi dependency/evidence/authority và thử cập nhật khi policy thay đổi.
 - [Workbook thực hành C-02](./outputs/priority-practice-20261123/Backlog-Priority-Practice.xlsx): bản mẫu còn trống để người học tự điền.
 - [GitHub Issue #2 — CR-02 auto-confirm](https://github.com/DYBInh2k5/BA_Guide/issues/2): bài lab change control nối decision brief BRULE-02, SQL fixture và traceability; giữ Under discovery cho tới khi có evidence và authority.
+- [65 — Phiếu yêu cầu dữ liệu capacity](./65-Capacity-Data-Request-and-Quality-Checklist.md): xác định scope, data dictionary ứng viên, quality checks, metric và điều kiện evidence trước khi đề xuất policy.
 
 ### Thực hành analytics bằng Excel
 
