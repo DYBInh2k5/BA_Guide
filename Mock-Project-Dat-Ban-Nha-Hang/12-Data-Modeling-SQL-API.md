@@ -121,6 +121,44 @@ ORDER BY r.reservation_code, h.changed_at;
 
 Đối chiếu kết quả với AC và quy tắc nghiệp vụ; đếm hàng có thể kiểm tra dữ liệu, nhưng không chứng minh một quy trình nghiệp vụ đúng.
 
+### Bài thực hành — grain và reservation thiếu event khởi tạo
+
+Trước khi đếm, hãy viết grain ra một câu: **mỗi dòng của câu trả lời đại diện cho reservation hay cho một lần đổi trạng thái?** Trong fixture mẫu có 3 reservation và 5 history events. JOIN một-nhiều làm mỗi reservation lặp lại theo số event của nó:
+
+```sql
+-- Đếm event history: kết quả ở grain một hàng/event.
+SELECT COUNT(*) AS history_event_count
+FROM reservation_status_history;
+
+-- Đếm reservation có ít nhất một event, không đếm lặp reservation.
+SELECT COUNT(DISTINCT r.reservation_id) AS reservations_with_history
+FROM reservation r
+JOIN reservation_status_history h
+  ON h.reservation_id = r.reservation_id;
+```
+
+Query thứ hai dùng `JOIN` nên bỏ qua reservation chưa có history. Để rà invariant “reservation mới phải có event khởi tạo `PENDING`”, dùng `LEFT JOIN` rồi lọc ở `HAVING`:
+
+```sql
+SELECT r.reservation_code, r.status,
+       SUM(CASE
+             WHEN h.old_status IS NULL AND h.new_status = 'PENDING' THEN 1
+             ELSE 0
+           END) AS initial_pending_event_count
+FROM reservation r
+LEFT JOIN reservation_status_history h
+  ON h.reservation_id = r.reservation_id
+GROUP BY r.reservation_id, r.reservation_code, r.status
+HAVING SUM(CASE
+             WHEN h.old_status IS NULL AND h.new_status = 'PENDING' THEN 1
+             ELSE 0
+           END) = 0;
+```
+
+Kết quả query cuối là các reservation không có event khởi tạo theo mẫu đang xét; **đây là anomaly cần điều tra**, chưa tự động là defect. Chỉ kết luận vi phạm khi invariant đã được duyệt, query chạy trên đúng snapshot/build, và nhóm thống nhất cách xử lý tình huống ghi reservation thành công nhưng ghi history thất bại. Query này cũng chưa phát hiện event khởi tạo bị lặp; nếu đó là yêu cầu, cần định nghĩa khóa/điều kiện duy nhất và kiểm tra riêng.
+
+**Bài tập:** lưu ba query vào bản copy cá nhân, chạy trên fixture, ghi số hàng mỗi query trả về, nêu grain của từng kết quả, và viết một câu giải thích vì sao `COUNT(*)` sau JOIN không còn đếm reservation. Nếu chưa tự chạy, ghi `Not run`; số fixture trong file không phải execution evidence cá nhân.
+
 ### So sánh khi `PENDING` có/không giữ chỗ
 
 View `slot_utilization` hiện tính `PENDING` và `CONFIRMED` là đã dùng chỗ. Nếu business owner quyết định chỉ `CONFIRMED` mới giữ chỗ, query phân tích cần đổi điều kiện trạng thái:
