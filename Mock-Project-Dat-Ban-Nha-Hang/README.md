@@ -109,7 +109,7 @@ Scenario giả định nhà hàng nhận đặt bàn qua điện thoại và m�
 - Không coi nội dung giả lập trong hồ sơ là sự thật đã được stakeholder xác nhận.
 - Mỗi quyết định phải truy được về mục tiêu, stakeholder hoặc bằng chứng.
 - Học công cụ theo nhiệm vụ BA: đầu vào là gì, thao tác nào cần làm, đầu ra dùng cho ai.
-- Jira/Confluence connector đã xác thực tới site Atlassian của tổ chức và báo read-write ở cấp sản phẩm; quyền đọc/ghi cụ thể phụ thuộc project/space. Trong phiên kiểm tra 25-11-2026, Postman Desktop không xuất hiện trong app inventory nên UI/Local Files chưa xác nhận; `postman --version` trả `1.93.0`, Node.js trả `v22.20.0`. Các lần CLI chạy mock trước do trợ lý thực hiện, không phải evidence kỹ năng người học. Health/UAT-05 chỉ phản ánh mock; policy UAT vẫn Blocked vì DEC-01 Open.
+- Recheck 04-12-2026: Plugin Management báo Atlassian `installed: false` và không có Jira/Confluence tools trong phiên Codex hiện tại; các ghi nhận site/quyền ở ngày trước là lịch sử, không xác nhận kết nối hiện thời. Backlog vẫn ở CSV staging/offline. Trong lần kiểm tra 25-11-2026, Postman Desktop không xuất hiện trong app inventory nên UI/Local Files chưa xác nhận; `postman --version` trả `1.93.0`, Node.js trả `v22.20.0`. Các lần CLI chạy mock trước do trợ lý thực hiện, không phải evidence kỹ năng người học. Health/UAT-05 chỉ phản ánh mock; policy UAT vẫn Blocked vì DEC-01 Open.
 - Board FigJam dự án mẫu: [BA Practice Project — Restaurant Reservation](https://www.figma.com/board/7LYVkZAA5GmONDQwuynpQ7), tạo trong team `Bình Võ Duy's team`; khu 07 requirement slicing, khu 08 benefit realization, khu 09 CR-01 và khu 10 CR-02 impact map. Board là tài liệu học do trợ lý soạn, không phải evidence kỹ năng người học.
 
 ## Tiến độ
