@@ -93,6 +93,24 @@ Không phải NFR nào cũng áp dụng. Chọn theo risk/context, không bê ng
 - Feature flag/rollout/rollback hoặc phương án giảm tác động đã thống nhất.
 - Go/no-go approver, release window, success/stop criteria, review date rõ.
 
+### Áp dụng cho pilot đặt bàn — readiness register
+
+Bảng dưới đây là **kế hoạch học tập cho tình huống giả lập**, không phải xác nhận hệ thống thật đã sẵn sàng. `Open` nghĩa là cần evidence hoặc quyết định; không tự hiểu là đạt. Người/role chịu trách nhiệm phải được xác minh trong dự án thật.
+
+| Hạng mục / rủi ro | Bằng chứng cần có trước pilot | Người chuẩn bị / xác nhận (đề xuất, cần xác minh) | Trạng thái case study | Điều kiện dừng hoặc giảm phạm vi |
+|---|---|---|---|---|
+| Quy tắc sức chứa, gồm PENDING và CONFIRMED | Quyết định được duyệt, versioned rule, boundary/concurrency tests và kết quả đối soát | BA ghi options; Operations cung cấp quy trình; business owner phê duyệt; Engineering/QA kiểm chứng | **Open** — DEC-01 chưa duyệt | Không mở đặt bàn thật nếu chưa biết trạng thái nào chiếm chỗ hoặc chưa chứng minh không oversell |
+| Timeout, retry và gửi trùng | Retry/idempotency contract, timeout test, reconciliation và hướng dẫn hỗ trợ | Engineering/QA đề xuất và kiểm thử; Product/business owner chấp nhận hành vi khách hàng | **Open** — mock không mô phỏng production persistence/đồng thời | Dừng nhận request nếu không xác định được request timeout đã tạo booking hay chưa và cách tra soát an toàn |
+| Quyền nhân viên và bảo vệ dữ liệu | Role/action matrix, positive/negative authorization tests, data/log review | Security/privacy owner và operations xác nhận theo governance; Engineering cung cấp evidence | **Open** — `X-Training-Staff` chỉ là stub của mock | Không dùng dữ liệu thật hoặc mở access nhân viên khi quyền truy cập chưa được review |
+| Email/thông báo lỗi | Provider sandbox/failure evidence, cảnh báo có owner, retry/fallback và quy trình liên hệ khách | Engineering/QA kiểm chứng; Operations/support xác nhận fallback | **Chưa xác minh** — mock failure không chứng minh provider thật | Tạm dừng thông báo tự động hoặc pilot nếu không có cách phát hiện và xử lý trạng thái gửi lỗi |
+| Support và xử lý sự cố | Runbook có triage, escalation/contact, tra cứu booking, duplicate/overbooking và owner/on-call | Operations/support soạn; business owner xác nhận quy trình phục vụ | **Open** — chưa có runbook vận hành được duyệt | Không pilot ngoài khung hỗ trợ đã bố trí; dừng nếu không có người nhận sự cố |
+| Rollout, rollback và tiêu chí quyết định | Cohort/feature flag, release window, rollback rehearsal, success/stop thresholds và approver | Release/operations owner đề xuất; sponsor/product approver quyết định | **Open** — chưa có ngưỡng hay approver được xác minh | Không mở rộng cohort khi stop threshold chạm ngưỡng; rollback theo kế hoạch đã thử |
+| Hướng dẫn và readiness của nhân viên | Tài liệu ngắn, diễn tập các ngoại lệ, xác nhận người trực hiểu trạng thái PENDING/CONFIRMED | Operations/training owner; quản lý ca xác nhận | **Chưa thực hiện** trong case study | Không đưa ca chưa được hướng dẫn vào pilot |
+
+**Kết luận mẫu hiện tại:** `No-Go cho pilot thật` vì các kiểm soát trọng yếu về policy sức chứa, retry, quyền, support và rollback chưa có bằng chứng được duyệt. Đây không phải kết luận rằng giải pháp chắc chắn không đạt; đó là kết luận readiness dựa trên khoảng trống đang biết. Có thể tiếp tục prototype/mock trong môi trường học tập với dữ liệu giả.
+
+**Cách cập nhật sau này:** thay trạng thái bằng link evidence có version/ngày/owner; ghi risk acceptance và approver nếu một khoảng trống được chấp nhận; quyết định có ngày review/hết hiệu lực. Không đổi `Open` thành `Ready` chỉ vì đã tạo ticket, viết test case hoặc chạy mock.
+
 ## Bài tập
 
 1. Viết lại NFR-01 dưới dạng quality scenario. Nêu thông tin nào cần kỹ thuật cung cấp và ai là người chốt target.
