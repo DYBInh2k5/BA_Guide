@@ -85,3 +85,59 @@ Một lời kể là evidence rằng stakeholder đã báo điều đó; nó có
 
 ## Kỹ thuật BA cần thực hành
 Phân biệt stated solution với underlying need; hỏi “vì sao” và dùng ví dụ gần nhất; ghi lại fact/assumption/open question riêng; paraphrase và xin stakeholder xác nhận.
+
+## Worksheet — workshop làm rõ trạng thái booking (45 phút)
+
+Đây là agenda luyện tập cho case study mô phỏng. Mục tiêu là làm rõ một quyết định cụ thể, không ép nhóm phải thống nhất mọi chính sách trong một buổi. Ví dụ chủ đề: **`PENDING` nghĩa là gì, và trạng thái đó ảnh hưởng thế nào tới việc giữ sức chứa?** Chỉ người có thẩm quyền được xác minh mới chốt business policy.
+
+### Trước buổi họp
+
+- **Decision cần làm rõ:** viết thành một câu hỏi có phạm vi, ví dụ: “Khi request ở `PENDING`, hệ thống có giữ chỗ trong capacity không?”
+- **Người tham gia:** người có quyền quyết định (hoặc ghi rõ chưa xác định), người trực tiếp xử lý booking, BA facilitator, note-taker; mời engineering/QA khi cần làm rõ tác động hệ thống và kiểm thử.
+- **Pre-read/evidence:** trạng thái hiện có, 2–3 scenario đã khử định danh hoặc dữ liệu giả, rule/policy hiện hành nếu có, sơ đồ quy trình đang dùng. Ghi nguồn và giới hạn; không gửi dữ liệu khách thật vào bài tập.
+- **Phân vai:** facilitator giữ câu hỏi trung lập và timebox; note-taker ghi quyết định, nguồn, người duyệt và câu chưa chốt. Một người có thể kiêm vai trò nếu nhóm nhỏ.
+- **Điều kiện đầu ra:** biết quyết định đã được duyệt hay còn mở; nếu chưa biết authority/evidence thì ghi owner follow-up, hạn cần phản hồi và ảnh hưởng.
+
+### Agenda
+
+| Phút | Hoạt động | Câu hỏi/đầu ra |
+|---:|---|---|
+| 0–5 | Mục tiêu và working agreement | Chốt câu hỏi hôm nay; tách fact, assumption, option và decision; ai có quyền duyệt? |
+| 5–15 | Đi qua scenario và evidence | Request đến trước giờ cao điểm thì ai thấy gì, lúc nào, thông báo gì? Nguồn nào xác minh được? |
+| 15–30 | Vẽ trạng thái và ngoại lệ | Map `PENDING`, `CONFIRMED`, `REJECTED`, `CANCELLED` theo trigger, actor, thông báo và tác động capacity; đánh dấu chỗ chưa biết. |
+| 30–40 | Ghi quyết định và câu còn mở | Với từng câu hỏi: chọn option nếu đủ authority/evidence, hoặc ghi rõ chưa quyết; giao owner và ngày follow-up. |
+| 40–45 | Read-back và xác nhận | Đọc lại decision, open question và action; người duyệt xác nhận nội dung/phạm vi hoặc sửa. |
+
+Nếu nhóm bất đồng, facilitator ghi riêng các lựa chọn, lý do, evidence còn thiếu và người có thẩm quyền quyết. Đưa câu ngoài phạm vi vào “parking lot” kèm owner; không coi im lặng hay đa số phiếu là approval nếu governance chưa quy định như vậy.
+
+### Mẫu ghi đầu ra
+
+```text
+Workshop:
+Ngày / phiên bản:
+Câu hỏi và phạm vi:
+Người tham gia / vai trò:
+Decision owner / approver (đã xác minh hay TBD):
+Evidence đã xem / nguồn / giới hạn:
+
+Decision log
+- ID:
+- Trạng thái: Proposed | Approved | Rejected | Deferred
+- Quyết định hoặc option đang xét:
+- Lý do / evidence:
+- Người quyết và ngày hiệu lực (nếu đã duyệt):
+- Artifact bị ảnh hưởng:
+
+Open question / action
+- ID và câu hỏi:
+- Owner:
+- Hành động hoặc evidence cần tìm:
+- Hạn phản hồi:
+- Ảnh hưởng nếu chưa có câu trả lời:
+
+Read-back: nội dung nào cần sửa hoặc xác nhận thêm?
+```
+
+**Ví dụ mô phỏng:** “PENDING có giữ capacity không?” được ghi là `Deferred` nếu chưa xác minh được policy owner. Action có thể là quản lý ca tìm quy trình đang áp dụng và business owner xác nhận; BA không tự biến option thành rule. Khi có câu trả lời, cập nhật decision log và trace tới state model, business rule, acceptance criteria và test scenario.
+
+**Bài tập thực hành:** tự điền worksheet cho một tình huống giả định về khách đổi giờ. Tô nhãn từng câu là `Fact`, `Assumption`, `Decision` hay `Open question`; để trống authority nếu chưa có căn cứ. Đây là bài tập cá nhân, không thay thế bằng chứng bạn đã điều phối workshop thật.
