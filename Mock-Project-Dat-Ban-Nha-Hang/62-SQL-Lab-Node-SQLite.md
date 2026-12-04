@@ -30,6 +30,18 @@ Không truyền đường dẫn thì runner tiếp tục dùng `Reservation-SQL-
 4. Đổi bộ lọc sang `CONFIRMED`. So sánh số chỗ với kết quả ban đầu.
 5. Viết 2–3 câu: nếu `PENDING` không giữ chỗ thì còn chỗ theo giả định nào? Ai có thẩm quyền xác nhận quy tắc đó? Dữ liệu fixture chưa thể chứng minh điều gì về nhà hàng thật?
 
+### Worked example — capacity và trạng thái mở (fixture giả lập)
+
+Trợ lý chạy truy vấn có `is_open` trên fixture hiện tại, nhận 3 dòng:
+
+| Slot | `is_open` | Capacity | Đang chiếm | Còn lại |
+|---|---:|---:|---:|---:|
+| 19:00 | 1 | 10 | 6 | 4 |
+| 19:30 | 1 | 8 | 0 | 8 |
+| 20:00 | 0 | 0 | 0 | 0 |
+
+Trong fixture, `is_open = 0` phân biệt slot 20:00 với slot đang mở; chỉ nhìn `seats_remaining = 0` không đủ để biết lý do slot không nhận đặt. Các số này phản ánh seed và business rule giả định trong SQL, không mô tả nhà hàng thật hoặc phê duyệt policy sức chứa.
+
 Gợi ý cho câu 2: nối `reservation` với `availability_slot` qua `slot_id`, lọc `status = 'PENDING'`. Hãy tự viết SELECT trước khi mở ví dụ ở bài [12 — Data modeling, SQL và Postman](./12-Data-Modeling-SQL-API.md).
 
 ## Ví dụ có hướng dẫn: trạng thái hiện tại và lịch sử
