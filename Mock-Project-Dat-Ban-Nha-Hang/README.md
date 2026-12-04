@@ -88,6 +88,7 @@ Scenario giả định nhà hàng nhận đặt bàn qua điện thoại và m�
 68. [Status inquiry coding practice CSV](./Status-Inquiry-Coding-Practice.csv) — 12 case role-play synthetic để tự phân loại H1/H2/H3/Unknown, luyện PivotTable và linkage coverage; không phải customer research.
 69. [Workbook thực hành coding cuộc gọi](./outputs/status-inquiry-coding-lab-20261126/Status-Inquiry-Coding-Practice.xlsx) — Summary có formula counts/coverage và Coding practice có dropdown/editable fields; bảng tổng hợp theo channel là formula-based, không phải native PivotTable. Tất cả records là giả lập.
 70. [Lab Power BI trong bài 61](./61-Metric-to-Decision-Brief-Lab.md) — nhập CSV inquiry giả lập, kiểm tra grain/coverage, tạo DAX measures và matrix/slicer; không coi sample 12 case là dữ liệu khách thật.
+71. [Bản workbook CR-02 có dòng EV-07 cho DR-CAP-01](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/CR02-Impact-Analysis-DR-CAP-01.xlsx) và phần thực hành ở [bài 65](./65-Capacity-Data-Request-and-Quality-Checklist.md) — nối request về channel/source/history với impacts I-02/I-05; owner, reviewer và evidence thật còn để trống.
 71. [Lab GitHub Issues cho BA](./64-GitHub-Issues-BA-Change-Control-Lab.md) — tự phân tích Issue #1 CR-01, phân biệt Issue/PR/decision, ghi evidence và giữ trạng thái Open khi chưa có disposition được duyệt.
 
 ## Lộ trình học trong case study

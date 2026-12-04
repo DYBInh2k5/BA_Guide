@@ -154,3 +154,5 @@ Một traceability matrix có status/owner/evidence link, impact map cho một c
 ### Workbook thực hành CR-02
 
 Dùng workbook [CR02-Impact-Analysis-Practice.xlsx](outputs/cr02-impact-practice-20261123/CR02-Impact-Analysis-Practice.xlsx) để thực hành impact register, evidence log, decision authority và traceability. Sheet `Worked Example` minh họa owner/reviewer/authority, phép thử N+1 và cách ghi caveat; các sheet thực hành vẫn để học viên tự điền. Các dữ kiện vận hành đều ghi chưa thu thập; workbook không chứng minh năng lực của học viên cho đến khi bạn tự hoàn thành và được review.
+
+Bản [CR-02 workbook có dòng EV-07 cho DR-CAP-01](outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/CR02-Impact-Analysis-DR-CAP-01.xlsx) bổ sung yêu cầu evidence về độ phủ nguồn capacity và lịch sử trạng thái; đây là scaffold để học, không phải data request đã gửi hay evidence đã nhận. Thực hành cách dùng dòng này ở [bài 65](65-Capacity-Data-Request-and-Quality-Checklist.md).

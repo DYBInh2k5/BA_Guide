@@ -124,6 +124,12 @@ Policy-dependent acceptance remains `Blocked/TBD` until the authority and rule v
 
 Related materials: [decision brief BRULE-02](./28-Decision-Brief-BRULE-02.md), [GitHub Issue #2](https://github.com/DYBInh2k5/BA_Guide/issues/2), [SQL capacity fixture](./Reservation-Capacity-Analysis-Lab.sql), [traceability / impact analysis](./22-Traceability-va-Impact-Analysis.md), [DEC-01](./DEC-01-Capacity-Policy-Draft.md).
 
+### Thực hành Excel — yêu cầu DR-CAP-01
+
+Trong bản [workbook CR-02 có ví dụ DR-CAP-01](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/CR02-Impact-Analysis-DR-CAP-01.xlsx), sheet `Evidence Log`, dòng `EV-07` nối câu hỏi về nguồn/coverage capacity với impacts I-02 và I-05. Dòng này là mẫu do trợ lý soạn: source, period, denominator, owner và reviewer vẫn chưa được thu thập/gán.
+
+**Bài làm của bạn:** (1) giải thích vì sao cần kiểm kê nguồn cho online, điện thoại và walk-in; (2) nêu cách xác minh timezone, raw state mapping và khả năng dựng lại lịch sử; (3) ghi rõ dữ kiện nào sẽ khiến bạn đổi kết luận; (4) đề xuất đúng vai trò evidence owner, reviewer và decision authority theo governance, không tự gán tên; (5) cập nhật dòng EV-07 trên một bản làm việc riêng sau khi có câu trả lời. Không biến dữ liệu giả lập hoặc câu hỏi trong mẫu thành evidence đã thu thập.
+
 ## Bài tự làm
 
 Chọn một field ứng viên và điền: nguồn, owner, định nghĩa, timezone/format, nullability, privacy risk, quality check và quyết định nào nó hỗ trợ. Sau đó viết một câu hỏi mở để xác minh coverage của kênh điện thoại hoặc walk-in. Không ghi câu trả lời mô phỏng thành evidence thật.
