@@ -86,7 +86,8 @@ Trong fixture SQL acknowledgement latency, cohort có 9 request giả lập; 7 c
 2. Chốt đơn vị đo sức chứa, quy tắc giữ bàn/hủy/no-show, quyền truy cập và xác nhận thủ công/tự động.
 3. Review backlog, prototype, lỗi/ngoại lệ API và NFR với kỹ thuật, vận hành và bảo mật.
 4. Chạy UAT theo ma trận traceability; chỉ ký nghiệm thu với kết quả và bằng chứng thật.
-5. Nếu pilot được phê duyệt, đo KPI định kỳ và quyết định tiếp tục/điều chỉnh/dừng theo tiêu chí đã thống nhất.
+5. Trước pilot, rà [readiness register](./21-NFR-Quality-Attributes-va-Operational-Readiness.md): hiện khuyến nghị **No-Go cho pilot thật** vì policy capacity, retry, quyền, support và rollback chưa có evidence được duyệt. Chỉ trình go/no-go lại khi owner/approver xác nhận các gate hoặc chấp nhận rủi ro theo governance.
+6. Nếu pilot được phê duyệt sau readiness review, đo KPI định kỳ và quyết định tiếp tục/điều chỉnh/dừng theo tiêu chí đã thống nhất; dữ liệu giả lập trong workbook không phải outcome pilot.
 
 ## Mẫu câu giới thiệu khi phỏng vấn
 
