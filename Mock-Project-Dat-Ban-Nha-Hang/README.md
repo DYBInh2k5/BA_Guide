@@ -62,7 +62,7 @@ Scenario giả định nhà hàng nhận đặt bàn qua điện thoại và m�
 44. `37-Context-to-BPMN-Bridge-Lab.md` — chuyển ranh giới system context thành BPMN As-Is có chú thích nguồn và khoảng trống elicitation.
 45. `38-Gap-Analysis-Practice-Worksheet.md` — worksheet tự phân tích evidence/hypothesis/options, viết To-Be và trace tới AC/test.
 46. `39-Reservation-Use-Case.drawio` — UML Use Case Diagram draft với system boundary, actor và mục tiêu; policy/permission còn mở.
-47. [FigJam BA Practice Project — Restaurant Reservation](https://www.figma.com/board/J2aymYBMv2bJEzn75EET23) — board có sáu chặng lifecycle cùng khu 07 Trace & Practice để nối evidence → requirement → acceptance → test; phần mới đã được chụp ảnh kiểm tra.
+47. [FigJam BA Practice Project — Restaurant Reservation](https://www.figma.com/board/7LYVkZAA5GmONDQwuynpQ7) — board sáu chặng lifecycle và khu 07 thực hành requirement slicing cho tình huống timeout/retry tạo booking trùng; board đã render và kiểm tra trực quan.
 48. `40-Gap-Analysis-Coached-Example.md` — worked example có evidence labels, hypothesis có thể bác bỏ, options trade-off, To-Be giả thuyết, trace tới test và lab FigJam.
 49. `postman-v3/` — Postman Collection v3 YAML, 13 request, local environment `BA Local` và hướng dẫn chạy request bằng Postman CLI; `Postman-Collection.json` vẫn là nguồn interchange v2.1. Health check và request 11/12 đã được trợ lý chạy bằng CLI; các lần chạy này không phải evidence người học tự thực hành. Request 11 có 3 assertions pass; request 12 có 3 assertions pass nhưng exit code 1 do HTTP 404.
 50. `41-BPMN-to-Requirements-Lab.md` — nối evidence/quy trình As-Is với need, requirement, AC, test evidence và traceability; có tool lab FigJam/draw.io/Jira-or-spreadsheet.
@@ -106,7 +106,7 @@ Scenario giả định nhà hàng nhận đặt bàn qua điện thoại và m�
 - Mỗi quyết định phải truy được về mục tiêu, stakeholder hoặc bằng chứng.
 - Học công cụ theo nhiệm vụ BA: đầu vào là gì, thao tác nào cần làm, đầu ra dùng cho ai.
 - Jira/Confluence connector đã xác thực tới site Atlassian của tổ chức và báo read-write ở cấp sản phẩm; quyền đọc/ghi cụ thể phụ thuộc project/space. Trong phiên kiểm tra 25-11-2026, Postman Desktop không xuất hiện trong app inventory nên UI/Local Files chưa xác nhận; `postman --version` trả `1.93.0`, Node.js trả `v22.20.0`. Các lần CLI chạy mock trước do trợ lý thực hiện, không phải evidence kỹ năng người học. Health/UAT-05 chỉ phản ánh mock; policy UAT vẫn Blocked vì DEC-01 Open.
-- Board FigJam dự án mẫu: [BA Practice Project — Restaurant Reservation](https://www.figma.com/board/J2aymYBMv2bJEzn75EET23), tạo trong team Cody empire theo lựa chọn của người dùng; đã kiểm tra ảnh render và chỉnh chiều cao khung để nội dung không tràn. Board là tài liệu học do trợ lý soạn, không phải evidence kỹ năng người học.
+- Board FigJam dự án mẫu: [BA Practice Project — Restaurant Reservation](https://www.figma.com/board/7LYVkZAA5GmONDQwuynpQ7), tạo trong team `Bình Võ Duy's team`; khu 07 requirement slicing được thêm và render kiểm tra ngày 04-12-2026. Board là tài liệu học do trợ lý soạn, không phải evidence kỹ năng người học.
 
 ## Tiến độ
 Lộ trình gợi ý: [8 tuần học và thực hành tool](./24-BA-Tool-Mastery-Tracker.md#lộ-trình-học-8-tuần). Năng lực vẫn ở trạng thái chưa đánh giá cho tới khi có artifact tự thực hành.
