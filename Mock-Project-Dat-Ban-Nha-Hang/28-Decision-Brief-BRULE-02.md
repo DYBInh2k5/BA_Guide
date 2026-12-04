@@ -112,7 +112,7 @@ Cập nhật đồng bộ các artifact sau khi phê duyệt:
 
 ## Bài thực hành — trình bày lựa chọn
 
-Trong một bản copy cá nhân của [workbook CR-02](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/CR02-Impact-Analysis-DR-CAP-01.xlsx), thêm một bảng có các cột `Option`, `Must-have`, `Evidence`, `Unknown / caveat`, `Decision owner`, `Status`. Điền ít nhất hai option, nhưng không chấm điểm khi chưa có tiêu chí/threshold được authority xác nhận. Sau đó viết phần tóm tắt 5 câu: quyết định cần có; evidence đã có; evidence thiếu; rủi ro nếu quyết định ngay; next action và owner role.
+Mở [workbook DEC-01 Decision Analysis Practice](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/DEC-01-Decision-Analysis-Practice.xlsx). Sheet `Capacity Sensitivity` cho thấy cách giả định về occupancy đổi kết quả fixture; sheet `Decision Analysis Lab` có worked example về evidence readiness và vùng màu vàng để bạn tự ghi kết luận cho bốn phương án. Khi làm portfolio, tạo một bản copy riêng và hoàn thiện các cột `Your conclusion / status`; không chấm điểm khi chưa có tiêu chí/threshold được authority xác nhận. Sau đó viết phần tóm tắt 5 câu: quyết định cần có; evidence đã có; evidence thiếu; rủi ro nếu quyết định ngay; next action và owner role.
 
 **Rubric tự review:** không trình bày fixture là dữ liệu thật; tách fact khỏi assumption; ghi rõ mẫu số/khoảng thời gian nếu có metric; không tự nhận quyền phê duyệt; mọi action có deliverable và điều kiện đóng. Bản workbook do trợ lý tạo là mẫu học tập, chưa chứng minh bạn đã tự làm bài.
 
