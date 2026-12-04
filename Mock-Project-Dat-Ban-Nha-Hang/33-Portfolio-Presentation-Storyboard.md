@@ -31,99 +31,78 @@ Dùng deck Figma Slides 6 slide ở trên làm **bản tham khảo do trợ lý 
 
 **Lời nói:** “Tôi xin trình bày case study cá nhân để luyện BA end-to-end. Bối cảnh và stakeholder đều giả lập; tôi tập trung trình bày phương pháp phân tích và những gì cần kiểm chứng trước triển khai.”
 
-## Slide 2 — Vấn đề cần kiểm chứng
-
-**Thời lượng:** 40 giây
-
-**Trên slide:**
-
-- Giả thuyết: yêu cầu qua nhiều kênh có thể khó theo dõi trạng thái/bàn giao.
-- Rủi ro nghiệp vụ: xử lý chậm, khách hiểu nhầm `PENDING`, sai capacity.
-- Bằng chứng thật hiện có: chưa có; cần interview, quan sát, mẫu records và baseline.
-- Quyết định chưa đưa ra: có cần sản phẩm số không và phạm vi nào tạo giá trị.
-
-**Lời nói:** “Tôi không coi các pain point trong brief là dữ kiện. Bước đầu là xác minh trường hợp gần nhất, tần suất, tác động, nguồn dữ liệu và quy trình hiện tại.”
-
-## Slide 3 — Cách tôi cấu trúc discovery và giải pháp
+## Slide 2 — Yêu cầu giải pháp chưa phải problem statement
 
 **Thời lượng:** 45 giây
 
 **Trên slide:**
 
-```text
-Elicitation → As-Is → root cause/evidence → options → To-Be/MVP
-```
+- Sponsor giả lập nói: “Làm app để khỏi trùng bàn.” Đây là đề xuất giải pháp.
+- **Reported:** sponsor muốn app; chưa có evidence xác nhận đã xảy ra booking trùng.
+- **Hypothesis:** có thể dữ liệu booking bị ghi trùng hoặc trạng thái chưa rõ.
+- **Need — draft:** giúp nhà hàng xử lý yêu cầu chính xác và cho khách biết trạng thái.
+- Bước tiếp theo: hỏi một trường hợp cụ thể, quy trình hiện tại và nguồn có thể kiểm tra.
 
-- Stakeholder map, interview questions, evidence plan.
-- BPMN As-Is/To-Be và decision/rule gaps.
-- Giải pháp MVP chỉ là option để đánh giá sau khi xác nhận need.
+**Lời nói:** “Tôi chưa dùng câu ‘làm app’ làm problem statement. Tôi tách lời kể, giả thuyết và need nháp; sau đó kiểm tra một tình huống cụ thể trước khi đề xuất giải pháp.”
 
-**Lời nói:** “Tôi phân tách vấn đề, nhu cầu và option giải pháp. Tôi sẽ dùng BPMN để thảo luận handoff/exception, rồi so sánh phương án theo giá trị, rủi ro, feasibility và chi phí.”
-
-## Slide 4 — Một lát cắt requirement có traceability
-
-**Thời lượng:** 55 giây
-
-**Trên slide:**
-
-```text
-Need (draft): nhân viên nhận biết request cần follow-up
-  → FR / Story + BRULE-02 (capacity còn TBD)
-  → AC-US01-04: slot unavailable
-  → API 409 (contract draft)
-  → UAT-05 (assistant-run CLI: 409 / 4 seats; follow-up total 0)
-  → mock branch matched; policy UAT Blocked (DEC-01 Open)
-```
-
-- Nêu một requirement thực sự đã tự review/thay đổi, nếu có; file do trợ lý chuẩn bị không tính là evidence tự làm.
-- Hiển thị một câu hỏi còn mở (ví dụ: `PENDING` có chiếm capacity?).
-- Execution UAT-05 ở đây do trợ lý chạy trên mock local; chưa có execution evidence cá nhân của người học.
-- Không dùng requirement draft như policy đã được sponsor duyệt.
-
-**Lời nói:** “Tôi giữ trace từ need tới test để change impact có thể truy ra. Với capacity, unit và cách tính `PENDING` vẫn là quyết định cần Product/Operations chốt; mock API chỉ phản ánh một giả định học tập.”
-
-## Slide 5 — Prototype, API, data và UAT
-
-**Thời lượng:** 55 giây
-
-**Trên slide:**
-
-- Prototype: form khách → trạng thái chờ → queue nhân viên; thêm unavailable/error state.
-- Postman CLI/mock API: assistant-run health `200` (2 assertions) và UAT-05 `409`, `availableSeats: 4`; follow-up trả `total: 0`. Chỉ xác nhận nhánh mock/no-insert, không xác nhận policy hay UI.
-- SQL/Excel: dataset giả lập để luyện quy tắc và phân tích, không phải operating data.
-- UAT-08: booking decision và email failure là hai trạng thái riêng; actual result chưa có.
-- UAT-08 booking decision/email failure chưa chạy; learner chưa tự thực hành Postman. Giữ actual, expected, issue và sign-off owner tách riêng.
-
-**Lời nói:** “Prototype dùng để lấy phản hồi và làm rõ trạng thái, chưa kết nối backend thật. API mock giúp luyện contract; dữ liệu SQL/Excel đều tổng hợp. Tôi phân biệt UAT business acceptance với performance/security test do QA hoặc chuyên gia phụ trách.”
-
-## Slide 6 — Trade-off, risk và quyết định
+## Slide 3 — Bằng chứng cần khớp với câu hỏi
 
 **Thời lượng:** 45 giây
 
 **Trên slide:**
 
-- Tranh chỗ đồng thời: UAT request đơn không chứng minh không overbook.
-- Retry sau timeout: cần phân tích duplicate/idempotency.
-- CR thêm SMS: đánh giá value, cost, privacy, operations, dependencies.
-- Decision brief: options, evidence gap, owner, ngày review, điều kiện dừng.
-- Metric ACK giả lập: 9 request trong cohort, valid coverage 60% WEB / 75% PHONE; chưa so sánh channel hay đặt SLA. Xin quyết định về event semantics, dedup/cohort/timezone và instrumentation owner trước baseline.
+- Booking có thật sự xung đột? Xin booking và status history đã khử định danh; Operations/data owner xác nhận nguồn.
+- Khách đã được thông báo gì? Xem mẫu tin hoặc log gửi đã che PII; Operations xác nhận kênh.
+- Tần suất và tác động là bao nhiêu? Thống nhất khoảng thời gian, định nghĩa và mẫu số với Sponsor/data owner.
+- Case chưa có dữ liệu thật; đây là kế hoạch thu thập, không phải kết quả.
 
-**Lời nói:** “Tôi dùng acceptance criteria để mô tả outcome; Engineering/QA chọn cơ chế và thiết kế concurrency test. Tôi ghi trade-off và người có quyền quyết định thay vì tự chốt policy hoặc ngưỡng NFR.”
+**Lời nói:** “Mỗi nguồn trả lời một câu hỏi khác nhau. Status history cho biết hệ thống ghi nhận gì, không tự giải thích nguyên nhân; log gửi cho biết nội dung đã gửi, không chứng minh khách đã đọc hoặc hiểu.”
 
-Nếu dùng metric ACK, nói rõ đây là fixture synthetic và output in-memory do trợ lý chạy bằng SQLite 3.50.4/Node.js 22.20.0; chưa có execution log do người học tạo hay dữ liệu thật. Không trình bày nó như business result hoặc thành tích cá nhân.
+## Slide 4 — So sánh lựa chọn trước khi chốt giải pháp
 
-## Slide 7 — Kết luận trung thực và bài học
-
-**Thời lượng:** 40 giây
+**Thời lượng:** 50 giây
 
 **Trên slide:**
 
-- Đã chuẩn bị: bộ artifact học tập/nháp do trợ lý hỗ trợ, trong đó có system context, BPMN, backlog, API mock, SQL/Excel và UAT walkthrough.
-- Chưa có: stakeholder thật, triển khai production, outcome/KPI đã xác nhận.
-- Bằng chứng năng lực cá nhân: chưa đánh giá cho tới khi người học tự chỉnh artifact, chạy lab và lưu evidence/review.
-- Một điểm tôi học được: requirement tốt phải truy về need, owner, rule và evidence.
+- **A — Quy trình:** chuẩn hóa cách làm hiện tại; kiểm tra handoff, cập nhật trùng và công sức mỗi ca.
+- **B — Form + queue:** gom yêu cầu và trạng thái; kiểm tra kênh, quyền truy cập và ai chốt capacity/PENDING.
+- **C — Pilot:** thử có giới hạn trước khi đầu tư; chốt owner, outcome, guardrails và điều kiện dừng.
+- Chưa chọn option thắng vì thiếu baseline, ước tính chi phí và quyết định của người có thẩm quyền.
 
-**Lời nói:** “Kết quả của tôi ở đây là bộ hồ sơ học tập, không phải tác động kinh doanh. Tôi có thể chỉ ra điều đã tự làm, điều được dựng sẵn, các câu hỏi chưa được giải quyết và cách tôi sẽ kiểm chứng chúng.”
+**Lời nói:** “Tôi so sánh một thay đổi quy trình, một phương án form/queue và một pilot có giới hạn. Chúng đều là lựa chọn cần đánh giá; chưa có dữ liệu để tuyên bố phương án nào tốt nhất.”
+
+## Slide 5 — Một lát truy vết có thể kiểm thử
+
+**Thời lượng:** 60 giây
+
+**Trên slide:**
+
+```text
+Need · Draft: khách cần biết yêu cầu đã được nhận, chưa phải bàn đã xác nhận
+  → FR-04 · Draft: sau submit hợp lệ, hiển thị mã và trạng thái PENDING
+  → AC · Draft: response/UI có mã và PENDING; không gọi đó là CONFIRMED
+  → Test design: gửi request mock hợp lệ, đối chiếu mã và status
+  → Evidence: Actual ________ / Verdict: Not run cho tới khi người học tự thực hiện
+```
+
+- FR-04 và response `201/PENDING` là mẫu/mock, chưa phải policy được duyệt.
+- Giữ actual result trống cho tới khi người học tự chạy và lưu bằng chứng.
+
+**Lời nói:** “Lát truy vết cho thấy need, requirement, AC và test design phải dùng cùng một ý nghĩa trạng thái. Response mock giúp luyện cách đối chiếu; nó không chứng minh người học đã chạy test hay stakeholder đã duyệt policy.”
+
+## Slide 6 — Quyết định còn mở; evidence cá nhân để trống
+
+**Thời lượng:** 80 giây
+
+**Trên slide:**
+
+- **DEC-01:** `PENDING` có giữ capacity không, trong bao lâu, ai có quyền chốt? Cần Product/Operations xác nhận.
+- **AUTHZ-01:** ai được xem hoặc đổi trạng thái? Cần Product cùng Security/Engineering xác nhận; mock chưa mô hình hóa user thiếu quyền.
+- **Pilot:** chốt outcome, guardrails, nguồn actual, owner và điều kiện dừng với Sponsor/Operations/Data.
+- **Evidence của bạn:** artifact/link/version, ngày và phần việc tự làm, source/decision, actual/verdict hoặc `Not run/Blocked`, giới hạn và bước tiếp theo.
+- Đây là case giả lập và template do trợ lý tạo; chưa có khách hàng thật, production release hay outcome xác nhận.
+
+**Lời nói:** “Các quyết định capacity và authorization vẫn mở; tôi ghi rõ người cần xác nhận thay vì tự đặt policy. Đây là bộ khung học tập, không phải kết quả dự án thật. Tôi chỉ ghi kỹ năng sau khi tự tạo artifact hoặc tự chạy lab và lưu được evidence. Phần này trong bản sao của bạn sẽ còn trống cho tới khi có bằng chứng thật.”
 
 ## Chuẩn bị trước khi trình bày
 
