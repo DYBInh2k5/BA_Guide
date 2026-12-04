@@ -56,6 +56,28 @@ AI/tool assistance and my own contribution:
 
 Không tạo defect từ một tính năng chưa thuộc baseline. Không sửa expected result hồi tố để khớp implementation.
 
+## Worked trace — kiểm tra baseline hiện có trước khi thêm story
+
+Backlog hiện đã có lát cắt liên quan tới trạng thái sau submit:
+
+```text
+Need (reported, chưa xác minh): khách muốn biết request đã được nhận/chưa
+  → FR-04: hiển thị mã request và trạng thái “Chờ xác nhận”
+  → US-01 / AC-US01-01: submit hợp lệ tạo mã và PENDING
+  → UAT-01: gửi form hợp lệ, kiểm tra mã + trạng thái
+  → Metric cần discovery: repeat status inquiry (định nghĩa/grain/source còn TBD)
+```
+
+Đây là **trace trên artifact mẫu**, không chứng minh nội dung/need đã được stakeholder thật duyệt. Trước khi tạo requirement trùng, BA kiểm tra xem vấn đề nằm ở wording/state của FR-04, khách không quay lại trang, khách hiểu `PENDING` là đã xác nhận, hay một quyết định chưa được xử lý. Các nguyên nhân này có thể cần giải pháp và metric khác nhau.
+
+**Phân tích lát cắt:**
+
+- Nếu khách chưa biết request đã được nhận, review FR-04, copy trên trạng thái sau submit và bằng chứng usability/inquiry; có thể khoảng trống nằm ở cách hiển thị.
+- Nếu khách chờ biết nhà hàng đã quyết định, email hiện thuộc FR-06 sau khi trạng thái thay đổi; cần đo trạng thái thực tế và notification outcome trước khi kết luận nên thêm SMS.
+- Nếu muốn gửi SMS ở một trigger mới, CR-01 cần quyết định trigger, consent/policy, retry/duplicate, provider, support, cost, UAT và release impact trước khi baseline.
+
+**Tool action:** trong Issue #1, comment link tới FR-04, US-01/AC-US01-01 và UAT-01; ghi `overlap to investigate`, không đổi baseline/AC. Giữ Issue `Open` cho tới khi decision owner ghi disposition. Nếu quyết định đã duyệt làm đổi tài liệu, dùng PR để review thay đổi và trace version; issue, PR và business decision vẫn là ba record riêng.
+
 ## Tiêu chí tự review
 
 | Tiêu chí | Đạt khi |
