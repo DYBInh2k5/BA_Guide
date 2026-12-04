@@ -75,6 +75,35 @@ Xác suất và mức ảnh hưởng dưới đây là đánh giá ban đầu đ
 
 Rủi ro là điều chưa chắc chắn có thể xảy ra; issue là điều đã xảy ra và cần xử lý. Nếu R-01 trở thành overbooking thật, tạo issue, giữ liên kết tới risk ID để học từ nguyên nhân.
 
+### Phân biệt assumption, risk, issue và dependency
+
+Cùng một chủ đề capacity có thể xuất hiện ở bốn loại record khác nhau; không gộp chúng chỉ vì cùng nói về một vấn đề:
+
+| Loại | Ví dụ trong case giả lập | Cần làm gì |
+|---|---|---|
+| **Assumption** | “Danh sách capacity trong hệ thống phản ánh cả booking qua điện thoại.” Chưa có nguồn xác minh. | Ghi người cần hỏi và cách kiểm tra; nếu sai, cập nhật phân tích. |
+| **Risk** | “Nếu capacity không tính booking qua điện thoại, hệ thống có thể nhận quá số chỗ thực.” Đây là khả năng tương lai kèm tác động. | Ghi xác suất/ảnh hưởng theo rubric team, trigger, mitigation, contingency và risk owner. |
+| **Issue** | “Đã xảy ra một ca nhận booking vượt capacity.” | Xử lý tình huống hiện tại, ghi actual/evidence, owner và hành động; liên kết với risk liên quan. |
+| **Dependency** | “Chưa thể baseline acceptance criteria capacity trước khi Product/Operations duyệt policy.” | Ghi đầu vào cần có, owner cung cấp/duyệt, ngày cần và impact nếu trễ. |
+
+Một câu hỏi chưa trả lời là **open question**. Nó có thể liên quan tới assumption, risk hoặc dependency, nhưng bản thân câu hỏi chưa phải risk cho đến khi mô tả sự kiện bất định và hậu quả. Assumption cũng không trở thành fact chỉ vì được ghi trong log.
+
+**Mẫu ghi uncertainty/action:**
+
+```text
+ID / loại: Assumption | Risk | Issue | Dependency | Open question
+Statement (một câu, có phạm vi):
+Source / evidence / confidence:
+Owner và người có quyền xác nhận:
+Việc cần làm để kiểm tra / xử lý:
+Due date hoặc review trigger:
+Nếu là risk: probability × impact theo rubric, trigger, response, contingency:
+Liên kết: requirement / decision / test / issue:
+Status: Open | Validated | Invalidated | Occurred | Closed
+```
+
+**Bài tập:** phân loại các câu sau, có thể chọn nhiều record liên kết nhưng phải ghi riêng: (1) “PENDING đang giữ chỗ vì mock tính như vậy”; (2) “Nếu business policy khác mock, test capacity có thể kết luận sai”; (3) “Thiếu một reservation history event trong lần chạy đã xác minh”; (4) “Cần owner chốt PENDING có giữ chỗ trước UAT.” Nêu evidence/owner cần có. Không dùng hành vi của mock làm bằng chứng cho policy thật.
+
 ## Thực hành công cụ
 
 - **Jira:** tạo CR-01 dạng issue/change request trong project học tập đã được cấp quyền; liên kết epic/story/test và dùng trạng thái chờ phân tích, duyệt, hoãn. Connector tới site tổ chức đã kết nối nhưng quyền tạo phụ thuộc project; nếu chưa có destination phù hợp, thực hành trên bảng Markdown/backlog hiện có.
