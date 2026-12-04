@@ -24,7 +24,7 @@ Không truyền đường dẫn thì runner tiếp tục dùng `Reservation-SQL-
 
 ## Bài thực hành
 
-1. Ghi lại số dòng và `seats_remaining` của từng slot.
+1. Ghi lại số dòng và `seats_remaining` của từng slot. Lưu ý truy vấn mẫu chưa chọn `is_open`: capacity bằng 0 không tự cho biết slot đang mở hay đóng. Hãy thêm `is_open` vào SELECT trước khi kết luận slot có thể nhận request.
 2. Tạo bản sao truy vấn mặc định, rồi viết truy vấn liệt kê `reservation_code`, `party_size`, `status` cho các yêu cầu `PENDING`; truyền bản sao đó cho runner như ví dụ trên.
 3. Thêm cột `start_at` bằng cách JOIN với `availability_slot`, rồi sắp xếp theo thời gian.
 4. Đổi bộ lọc sang `CONFIRMED`. So sánh số chỗ với kết quả ban đầu.
