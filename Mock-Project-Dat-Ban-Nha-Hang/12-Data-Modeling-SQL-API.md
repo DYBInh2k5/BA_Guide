@@ -69,6 +69,18 @@ Bảng dưới đây mô tả các field trong [Reservation-Practice.sql](./Rese
 
 `reservation.note` được thêm vào ERD vì đã có trong schema SQL; điều đó chỉ đồng bộ mô hình bài tập, không phải quyết định thêm field cho sản phẩm. Nếu field không có mục đích được xác nhận, BA nên đưa vào open question/change review thay vì mặc định giữ dữ liệu vì schema đã có.
 
+### Worksheet — kiểm kê dữ liệu theo mục đích
+
+Dùng worksheet này để nối một trường dữ liệu với nhu cầu nghiệp vụ và cách xử lý. Đây là khung discovery, không phải privacy approval hay legal assessment. Chỉ người có thẩm quyền theo governance/policy tổ chức mới duyệt mục đích, access và retention.
+
+| Field / data item | Need hoặc bước quy trình cần nó | Bắt buộc hay tùy chọn? Nguồn quyết định | Ai cần xem / hành động nào? | Rủi ro nếu thừa/sai/lộ | Retention / deletion owner + nguồn | Masking trong log / portfolio | Câu hỏi mở, approver, test/evidence |
+|---|---|---|---|---|---|---|---|
+| `reservation.note` | TBD — chưa có mục đích nghiệp vụ được xác nhận | Fixture cho phép `NULL`; schema không cho biết field có thật sự cần hay không | TBD — xác minh vai trò nào cần đọc/sửa | Có thể chứa thông tin ngoài mục đích nếu nhập tự do; cần xác minh | TBD — data/privacy owner theo policy | Không chép note thật vào log hoặc portfolio; dùng giá trị giả | Product/Ops xác nhận use case; privacy/data owner rà mục đích, quyền, giới hạn và retention; test quyền/validation sau khi requirement được duyệt |
+
+Khi làm với `phone`/`email`, hỏi kênh nào cần cho từng use case, có preference/contact rule nào, ai được tra cứu và cách tránh lộ giá trị trong log/export. Với `customer_name`, hỏi thao tác nghiệp vụ nào cần tên; đừng coi field bắt buộc trong fixture là quyết định đã duyệt. Không tự điền thời hạn lưu, legal basis hoặc consent rule nếu chưa có nguồn/owner.
+
+**Bài tập:** trong bản cá nhân, điền worksheet cho `reservation.note` và một trong `phone`/`email`. Ghi ít nhất một phương án thu ít dữ liệu hơn, ai phải duyệt, và một test hoặc review evidence có thể chứng minh quyền truy cập/masking phù hợp sau khi policy được chốt. Giữ `TBD` khi chưa có căn cứ; bài tập mô phỏng không phải approval.
+
 Mở [Reservation-Practice.sql](./Reservation-Practice.sql) để xem schema SQLite, khóa, ràng buộc, index, view tính sức chứa và dữ liệu hoàn toàn giả lập. Quy tắc mẫu đang tính cả PENDING và CONFIRMED vào số chỗ đã dùng; cần xác nhận với stakeholder. Với cơ sở dữ liệu thực, cần xử lý cập nhật sức chứa nguyên tử khi có nhiều yêu cầu đồng thời.
 
 Luyện KPI và kiểm tra cohort trong [lab SQL tỷ lệ khách đến](./58-Attendance-Rate-SQL-Practice.md) với fixture riêng; schema reservation gốc chưa lưu outcome check-in.
