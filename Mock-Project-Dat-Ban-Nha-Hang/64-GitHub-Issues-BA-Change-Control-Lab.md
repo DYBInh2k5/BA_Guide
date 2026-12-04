@@ -91,6 +91,19 @@ Need (reported, chưa xác minh): khách muốn biết request đã được nh�
 
 Chấm mỗi dòng 0–2. Chỉ lưu điểm sau khi bạn tự làm và có artifact xem được. Issue hiện do trợ lý tạo; comment tự viết và bản phân tích tự làm có thể trở thành evidence của bạn sau khi review, nhưng không tự chứng minh bạn thành thạo GitHub hoặc BA.
 
+## Lab tiếp theo — Issue #2: CR-02 capacity auto-confirm
+
+Mở [Issue #2 — phân tích đề xuất tự xác nhận booking](https://github.com/DYBInh2k5/BA_Guide/issues/2). Issue này nối với [decision brief BRULE-02](./28-Decision-Brief-BRULE-02.md), [SQL fixture](./Reservation-Capacity-Analysis-Lab.sql), [impact analysis](./22-Traceability-va-Impact-Analysis.md) và [DEC-01](./DEC-01-Capacity-Policy-Draft.md).
+
+Thực hành như BA phụ trách change control:
+
+1. Tách phần đã báo cáo, số liệu đã đo và phần chưa biết; không gọi kết quả fixture là vận hành thật.
+2. Chọn hai vùng impact, nêu evidence owner, reviewer và decision authority cho từng vùng.
+3. Viết AC cho hai request gần đồng thời. Gắn `Draft/TBD` vào kết quả phụ thuộc policy `PENDING` hoặc capacity chưa được duyệt.
+4. Nêu điều kiện evidence có thể làm bạn đổi khuyến nghị.
+
+Issue do trợ lý tạo và vẫn Open/Under discovery. Không bình luận vào GitHub thay người học; chỉ bài tự viết, có thể giải thích và được review mới được ghi nhận là evidence cá nhân.
+
 ## Bước sau khi có disposition thật trong mô phỏng
 
 Nếu decision log ghi `Approved`, tạo PR cập nhật đúng artifact bị ảnh hưởng, ghi lý do/trace và yêu cầu review. Chỉ dùng từ khóa đóng issue trong PR (ví dụ `Closes #1`) nếu PR thực sự hoàn tất scope được duyệt và quy trình review/verification đã đạt. Nếu `Rejected` hoặc `Deferred`, giữ rationale, owner và review trigger trong issue/decision log; không tạo thay đổi implementation.

@@ -167,6 +167,7 @@ Bài tiếp theo sau BPMN: [từ quy trình đến yêu cầu có thể kiểm c
 - [DEC-01 — PENDING occupancy policy](./DEC-01-Capacity-Policy-Draft.md): trang Confluence-ready, còn Open; chưa phải policy được duyệt hay nội dung đã tạo trong Confluence.
 - [53 — Thực hành ưu tiên backlog bằng Excel](./53-Backlog-Priority-Excel-Practice.md): tự lập luận priority cho C-02, ghi dependency/evidence/authority và thử cập nhật khi policy thay đổi.
 - [Workbook thực hành C-02](./outputs/priority-practice-20261123/Backlog-Priority-Practice.xlsx): bản mẫu còn trống để người học tự điền.
+- [GitHub Issue #2 — CR-02 auto-confirm](https://github.com/DYBInh2k5/BA_Guide/issues/2): bài lab change control nối decision brief BRULE-02, SQL fixture và traceability; giữ Under discovery cho tới khi có evidence và authority.
 
 ### Thực hành analytics bằng Excel
 
