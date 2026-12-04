@@ -1,0 +1,74 @@
+# 64 — GitHub Issues cho BA: Change Request và decision trace
+
+## Mục tiêu
+
+Thực hành dùng GitHub Issues để ghi nhận một thay đổi, giữ evidence/open question rõ ràng, liên kết phân tích với tài liệu và thể hiện trạng thái trung thực. Issue là nơi cộng tác/tracking; nó không tự phê duyệt requirement hoặc thay thế governance của dự án.
+
+## Bài lab dùng Issue #1
+
+Mở [Issue #1 — CR-01: đề xuất thêm SMS](https://github.com/DYBInh2k5/BA_Guide/issues/1). Nội dung hiện là tình huống giả lập do trợ lý chuẩn bị. Chỉ phần bạn tự viết/chỉnh sửa và có thể giải thích mới là evidence học tập của bạn.
+
+### Thao tác
+
+1. **Đọc issue trước khi sửa.** Tách request “thêm SMS” khỏi need “giảm việc hỏi lại trạng thái”. Ghi nội bộ ba nhóm: reported, measured, unknown. Hiện chưa có metric vận hành đã xác thực.
+2. **Viết phân tích của bạn thành comment riêng.** Nêu một decision question trung lập; ba giả thuyết về lý do khách liên hệ; evidence/owner cần hỏi; và điều gì sẽ khiến bạn đổi recommendation. Không chép nguyên phần mẫu rồi nhận là tự làm.
+3. **Vẽ impact trace ở bản nháp riêng:** `Need → requirement → process/data/API → AC → UAT → metric`. Ghi `Draft/TBD` cho trigger SMS, consent, retry/provider, owner và mục tiêu chưa được duyệt.
+4. **Ghi quyết định tách khỏi trạng thái kỹ thuật GitHub.** Trong bài lab hiện tại, chưa có business approver hoặc evidence để approve/reject/defer; vì thế decision status vẫn `Open / Under Analysis`.
+5. **Liên kết artifact.** Đính kèm đường dẫn tới bản nháp trong comment hoặc tạo file Markdown trong nhánh học tập của bạn. Ghi ngày, version, tool và phần AI hỗ trợ.
+6. **Chỉ chuyển issue sang Closed khi** có disposition đã được người có thẩm quyền ghi nhận, hoặc issue bị thay thế và có link truy vết. Không đóng chỉ vì đã viết phân tích.
+
+### Phân biệt Issue, Pull Request và decision
+
+| Thành phần | Vai trò | Không chứng minh điều gì |
+|---|---|---|
+| GitHub Issue | Ghi nhận request, câu hỏi, owner, trao đổi và công việc cần xử lý | Không tự chứng minh request hợp lệ, được ưu tiên hay được duyệt |
+| Pull Request (PR) | Review thay đổi file/spec sau khi có quyết định phù hợp | Merge không đồng nghĩa business approver đã chấp nhận outcome, trừ khi governance nói rõ |
+| Business decision | Người được ủy quyền chọn approve/reject/defer, ghi rationale/điều kiện/ngày hiệu lực | Không thay cho implementation, verification hay release readiness |
+
+`Open/Closed` là trạng thái GitHub. `New/Under Analysis/Approved/Rejected/Deferred/Implemented` là trạng thái change workflow của case study; ghi chúng trong body, field/project phù hợp hoặc decision log. Không suy ra Approved từ trạng thái Open, label, comment của BA hay merge PR.
+
+### Mẫu comment để bạn tự điền
+
+```text
+My analysis — [ngày]
+
+Decision question:
+Reported need (source):
+Measured evidence (nguồn/coverage):
+Unknowns + evidence owner:
+Hypotheses:
+1.
+2.
+3.
+Options/trade-offs:
+Potential impact + dependencies:
+Recommendation (claim → evidence → limitation → next step):
+Decision owner/status:
+Artifact link/version:
+AI/tool assistance and my own contribution:
+```
+
+## Worked classification
+
+- SMS đang nằm ngoài phạm vi MVP trong charter ⇒ đề nghị thêm là **Change Request** cần phân tích.
+- “SMS xác nhận” chưa nói nhận request hay booking đã được nhà hàng xác nhận ⇒ **clarification/open question**, chưa viết AC cuối.
+- Nếu sau baseline được duyệt yêu cầu gửi message ở một trigger cụ thể, nhưng build không gửi và lỗi tái hiện được ⇒ có thể là **defect** so với baseline đó.
+
+Không tạo defect từ một tính năng chưa thuộc baseline. Không sửa expected result hồi tố để khớp implementation.
+
+## Tiêu chí tự review
+
+| Tiêu chí | Đạt khi |
+|---|---|
+| Evidence | Phân biệt reported với measured; chỉ rõ nguồn, coverage và unknown |
+| Need/options | Không xem SMS là giải pháp duy nhất; nêu option và trade-off |
+| Impact | Có requirement/process/data/API/test/operations/metric và dependency liên quan |
+| Governance | Decision owner/status rõ; không tự phê duyệt thay |
+| Tool use | Comment/artifact có ngày/version/link; phân biệt Issue với PR và decision |
+| Integrity | Dùng dữ liệu giả; không để lộ thông tin cá nhân, bí mật hoặc dữ liệu khách |
+
+Chấm mỗi dòng 0–2. Chỉ lưu điểm sau khi bạn tự làm và có artifact xem được. Issue hiện do trợ lý tạo; comment tự viết và bản phân tích tự làm có thể trở thành evidence của bạn sau khi review, nhưng không tự chứng minh bạn thành thạo GitHub hoặc BA.
+
+## Bước sau khi có disposition thật trong mô phỏng
+
+Nếu decision log ghi `Approved`, tạo PR cập nhật đúng artifact bị ảnh hưởng, ghi lý do/trace và yêu cầu review. Chỉ dùng từ khóa đóng issue trong PR (ví dụ `Closes #1`) nếu PR thực sự hoàn tất scope được duyệt và quy trình review/verification đã đạt. Nếu `Rejected` hoặc `Deferred`, giữ rationale, owner và review trigger trong issue/decision log; không tạo thay đổi implementation.
