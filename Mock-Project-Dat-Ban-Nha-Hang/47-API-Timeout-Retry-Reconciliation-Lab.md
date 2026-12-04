@@ -22,6 +22,19 @@ Client gửi một request. Timeout có nghĩa client không nhận được res
 - **Submit mới:** người dùng quyết định tạo một yêu cầu khác, dù body có thể giống request trước. Cần nhận diện ý định mới; không nên khử trùng chỉ dựa trên tên/điện thoại/thời gian gần nhau nếu chưa có business rule.
 - **Idempotent effect:** lặp lại cùng thao tác trong phạm vi contract tạo một kết quả nghiệp vụ có thể đối chiếu và không nhân đôi side effect. Đây không đồng nghĩa mọi request giống nhau trên thế giới chỉ tạo một record mãi mãi.
 
+### Evidence cho giả thuyết gửi lại — H-03
+
+Trong [incident evidence log](./02-Stakeholders-Elicitation.md), H-03 hỏi liệu một ý định đặt bàn có tạo thành hai request hay không. Khi xem log, phân biệt:
+
+| Dữ liệu | Thường nhận diện | Nếu quan sát được | Không tự chứng minh |
+|---|---|---|---|
+| Request/correlation ID | Một lần gửi hoặc trace kỹ thuật (theo contract/logging) | Có nhiều lần gửi được ghi nhận | Người dùng bấm gửi lại hay client tự retry |
+| Idempotency key | Một ý định nghiệp vụ xuyên các lần retry (nếu contract quy định) | Các attempt có cùng logical operation | Key được tạo/giữ đúng ở mọi client; cần kiểm tra contract và instrumentation |
+| Client action/event | Thao tác của người dùng, nếu telemetry được phép thu | Có thể hỗ trợ phân biệt click mới với retry tự động | Không có event không có nghĩa không có thao tác, nếu telemetry thiếu hoặc retention không đủ |
+| Server request/response log | Request server nhận và kết quả đã xử lý | Có thể đối chiếu status, thời điểm, key/reference và record | Không chứng minh khách đã nhìn thấy response hoặc hiểu thông điệp |
+
+**Quy tắc kết luận:** nếu chỉ có payload giống nhau, tên giống nhau hoặc timestamp gần nhau, giữ H-03 ở `Unknown`. Để phân biệt human resend với automatic retry, cần nối được client action với attempt/server logs, đồng thời biết coverage/retention và contract key. Không dùng tên/điện thoại làm khóa khử trùng nếu chưa có rule và căn cứ privacy.
+
 Các quyết định phải có owner: định dạng key, phạm vi key theo actor/operation, thời hạn lưu, hành vi cùng key/body khác, request đồng thời cùng key, replay response, cách tra cứu khi client mất key, và cách xử lý side effect (ví dụ email/SMS). BA ghi outcome/rule và acceptance; Engineering đề xuất protocol/storage; Security/Operations review bảo vệ key, log, retention và vận hành.
 
 ## Requirement/AC/test mẫu (đều là draft)
