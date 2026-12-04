@@ -50,6 +50,26 @@ Business/Operations authority quyết định policy. System/data owner xác nh�
 
 Không yêu cầu full payload hoặc ghi chú tự do nếu không cần; những trường đó có thể chứa dữ liệu định danh.
 
+### Ví dụ profiling trên fixture học tập
+
+Sau khi tạo các temporary tables trong [lab SQL](./Reservation-Capacity-Analysis-Lab.sql), có thể dùng truy vấn chỉ đọc dưới đây để kiểm tra phân bố seed theo channel/state:
+
+```sql
+SELECT
+    channel,
+    status,
+    COUNT(*) AS row_count,
+    COUNT(DISTINCT reservation_id) AS reservation_count,
+    SUM(party_size) AS seats
+FROM ba_lab_reservation_asof
+GROUP BY channel, status
+ORDER BY channel, status;
+```
+
+Với seed hiện có, kết quả mô phỏng là: `ONLINE / CONFIRMED` = 1 row, 5 ghế; `PHONE / CONFIRMED` = 1 row, 4 ghế; `IN_PERSON / PENDING` = 1 row, 2 ghế. Đây chỉ mô tả ba row được cố ý tạo trong fixture.
+
+Một phép đếm row **không chứng minh coverage**. Fixture chỉ có một slot, một snapshot timestamp và ba reservation cũ; không có event history để tái dựng trạng thái qua thời gian, không có `CANCELLED`/`EXPIRED`, và không có xác nhận rằng mọi kênh đã được đưa vào. Vì thế query này không đủ để ước lượng conflict rate, queue aging hay policy thật. Kết quả trên là worked example của trợ lý, không phải execution evidence của người học.
+
 ## Chất lượng dữ liệu và điều kiện sử dụng
 
 Trước khi dùng để đề xuất policy, ghi kết quả từng kiểm tra. `Unknown` không đồng nghĩa `Pass`.
