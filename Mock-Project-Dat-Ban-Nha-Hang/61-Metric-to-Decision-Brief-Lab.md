@@ -64,6 +64,26 @@ Trong nghiên cứu thật, dùng ID giả danh, tuân thủ quyền truy cập/
 4. Nếu cả H1/H2 vẫn chưa phân biệt được, quan sát thêm hoặc cải thiện logging; không chọn SMS chỉ vì sponsor đã đề xuất.
 5. Chỉ sau khi need và outcome rõ mới so sánh status page, staff queue, email/SMS và quy trình/no-change.
 
+### Phiếu yêu cầu dữ liệu DR-STATUS-01 — bản nháp cho CR-01
+
+Chỉ dùng phiếu này để trao đổi với data/operations owner trong môi trường được phép. Đây là yêu cầu dữ liệu học tập, chưa có nguồn dữ liệu hay quyền truy cập nào được xác nhận.
+
+| Trường | Nội dung cần xác nhận |
+|---|---|
+| Quyết định cần hỗ trợ | Xác định có cần thay đổi cách khách nhận thông tin sau khi gửi yêu cầu; so sánh đo baseline, làm rõ trạng thái trên web/email và phương án SMS |
+| Cohort | Các request được gửi trong kỳ do owner chọn; ghi ngày bắt đầu/kết thúc, timezone, channel và as-of cutoff. Chỉ kết luận cohort sau khi observation window đã hoàn tất hoặc nêu rõ phần thời gian còn censored |
+| Grain chính | Một request giả danh; đo request có ít nhất một status inquiry trong observation window đã duyệt |
+| Tử số | Số request giả danh duy nhất trong cohort có ít nhất một inquiry H1 hoặc H2 trong observation window theo coding guide đã duyệt; request có cả H1 và H2 chỉ tính một lần trong tổng H1-or-H2. Báo H1, H2, H3 và Unknown riêng; H1/H2 subgroup có thể overlap |
+| Mẫu số | Tổng request đủ điều kiện trong cùng cohort/channel; inquiry log đơn lẻ không cung cấp mẫu số này |
+| Metric phụ về workload | Số inquiry event theo request, giữ các lần liên hệ lặp để nhận diện repeat contact; không thay thế metric theo request |
+| Field tối thiểu ứng viên | Pseudonymous request ID, inquiry event ID, submit timestamp, inquiry timestamp, channel, state tại thời điểm hỏi, category H1/H2/H3/Unknown, linkage status |
+| Coverage/quality | Độ phủ từng channel, tỷ lệ nối được inquiry với request, event trùng, timestamp/timezone thiếu, Unknown category và state mapping |
+| Owner và authority | Operations/Data owner xác nhận nguồn và chất lượng; Product/Operations duyệt định nghĩa outcome/window; decision authority xác nhận quyết định CR-01; Privacy/Security review quyền truy cập |
+| Quyền và retention | Ưu tiên aggregate hoặc ID giả danh; không yêu cầu tên, số điện thoại hay nội dung trao đổi tự do nếu không có mục đích được duyệt; xác nhận nơi lưu và thời hạn xóa |
+| Trạng thái | Draft — chưa có source, cohort, observation window, coverage, owner acceptance hoặc approval |
+
+Không tự đặt observation window hoặc target reduction. Nếu chưa có inquiry event log, dùng log được phép hoặc sample review đã khử định danh để ước lượng coverage; ghi rõ giới hạn và không gọi sample đó là baseline đại diện. Không gộp Unknown vào H3. H1/H2 là nhóm status inquiry cần xác định theo coding guide; H3 có thể gồm đổi thông tin, hỏi chính sách hoặc nguyên nhân khác. Trường hợp chưa rõ phải giữ Unknown hoặc cần follow-up.
+
 **Ví dụ diễn giải giả lập:** “Trong 12 case được review trong một pilot nhỏ, 5 được phân loại H1, 4 H2, 2 H3 và 1 chưa rõ; 8/12 có thể nối với request record. Đây là mô tả mẫu pilot, không đại diện khách hàng và chưa chứng minh giải pháp nào hiệu quả.” Các số này chỉ minh họa cách viết, không thuộc fixture thật.
 
 ### Excel lab — tự coding 12 case giả lập
