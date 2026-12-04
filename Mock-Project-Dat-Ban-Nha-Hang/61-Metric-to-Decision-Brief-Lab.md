@@ -158,3 +158,47 @@ Tạo bản copy decision brief và:
 | Communication | Tách finding, limitation, recommendation và decision request |
 
 File mẫu/điểm do trợ lý điền không chứng minh năng lực cá nhân. Lưu bản tự làm và ghi tool, version, reviewer, feedback, phần AI hỗ trợ và phần bạn đã tự sửa.
+
+## Power BI lab — từ CSV inquiry tới report
+
+Dùng [CSV coding 12 case giả lập](./Status-Inquiry-Coding-Practice.csv). Tất cả dòng là synthetic/role-play; các cột `Analyst category`, `Confidence` và `Follow-up question` đang để trống cho người học tự coding. Đây là fixture để luyện thao tác Power BI, không phải customer research.
+
+### 1. Nạp và kiểm tra dữ liệu
+
+1. Chọn **Get data → Text/CSV** và nạp file vào Power BI Desktop hoặc môi trường Power BI được cấp.
+2. Trong Power Query, đặt `Date` là Date; `Case ID`, `Channel`, `Reservation state at inquiry` và `Request reference` là Text; `Linked to request?` giữ dạng Text nếu giá trị đang là Yes/No.
+3. Kiểm tra row count = 12, Case ID không trống/không trùng, `Linked to request? = No` có 2 dòng và `Request reference` thiếu có 2 dòng.
+4. Giữ category trống là **Not coded**. Không tự đổi thành H3 hoặc `Unknown`; đó là quyết định coding guide, khác với trạng thái chưa có request reference.
+5. Không tạo relationship vì lab chỉ có một bảng ở grain một inquiry case. Nếu nối sang reservation/event table trong bài toán thật, xác định grain và cardinality trước để tránh nhân bản count.
+
+### 2. Tạo measures
+
+Đổi tên bảng thành `Inquiry` rồi tạo measures:
+
+```DAX
+Cases = DISTINCTCOUNT('Inquiry'[Case ID])
+
+Linked Cases =
+CALCULATE(
+    [Cases],
+    'Inquiry'[Linked to request?] = "Yes"
+)
+
+Linkage Coverage = DIVIDE([Linked Cases], [Cases])
+```
+
+Định dạng `Linkage Coverage` là Percentage với 1 chữ số thập phân. Kết quả toàn bộ fixture phải là 12 cases, 10 linked cases và coverage 83.3%. Đây là QA tổng hợp CSV; nó không chứng minh coverage dữ liệu thật.
+
+### 3. Tạo report có giới hạn rõ ràng
+
+- KPI cards: `Cases`, `Linked Cases`, `Linkage Coverage`.
+- Matrix: `Channel` ở rows, `Reservation state at inquiry` ở columns, `Cases` ở values.
+- Slicer: `Channel`; khi lọc, kiểm tra measures vẫn đúng theo filter context.
+- Chưa vẽ chart H1/H2/H3 hoặc “nguyên nhân cuộc gọi” cho tới khi bạn tự coding, review category, giữ Unknown/Not coded minh bạch và lưu coding guide.
+- Thêm subtitle: “12 case mô phỏng; không đại diện khách hàng hoặc tần suất vận hành.”
+
+### 4. QA và bằng chứng portfolio
+
+So card/matrix với CSV sau mỗi filter; báo mẫu số trong title/tooltip; xác nhận hai dòng không linked không bị bỏ khỏi denominator. Nộp bản `.pbix` hoặc ảnh report do bạn tự tạo, kèm measure definitions, ngày/tool, insight mô tả được, giới hạn và bước evidence tiếp theo. Không trình bày 83.3% như KPI của sản phẩm.
+
+**Tool fluency:** Power Query dùng để nạp/chuẩn hóa; DAX measure dùng để tính theo filter context; matrix/slicer dùng để khám phá pattern. Kỹ năng BA nằm ở grain, denominator, coding và diễn giải đúng giới hạn, không chỉ ở việc chọn visual.
