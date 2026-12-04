@@ -201,7 +201,7 @@ Nếu chưa tự sửa artifact nào, trả lời thẳng: “Tôi chưa thể n
 
 ## Phụ lục — Nội dung cho deck Figma Slides 6 slide
 
-Deck [BA Portfolio — Reservation Case Study Template](https://www.figma.com/slides/stRLPCYlJosQrHDzOmNfKd) là template riêng do trợ lý tạo. Lần quan sát gần nhất cho thấy slide 1–3 có nội dung, slide 4–6 còn trống; nội dung dưới đây là bản thảo để chuyển vào deck khi có quyền sửa. Toàn bộ case là giả lập, không phải bằng chứng người học đã tự làm.
+Deck [BA Portfolio — Reservation Case Study Template](https://www.figma.com/slides/stRLPCYlJosQrHDzOmNfKd) là template do trợ lý tạo. Cập nhật 04-12-2026: slide 4–6 đã được chuyển vào deck, có speaker notes và được xem screenshot cùng slide 1–3; footer và số trang ở slide bìa đã tăng tương phản. Các ô evidence cá nhân vẫn để trống. Toàn bộ case là giả lập, không phải bằng chứng người học đã tự làm.
 
 ### Slide 4 — So sánh option trước khi chọn giải pháp
 
