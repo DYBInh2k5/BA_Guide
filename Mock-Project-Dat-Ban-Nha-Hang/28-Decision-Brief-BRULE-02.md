@@ -38,6 +38,21 @@ Xin dữ liệu đã ẩn danh, timezone và định nghĩa trường; xác đ�
 | Chỉ cấp chỗ khi `CONFIRMED` | Staff có công cụ kiểm tra lại capacity nguyên tử trước khi xác nhận không? | Khách có thể chờ lâu; staff cần thấy conflict và phương án thay thế |
 | Chỉ nhận request, không khẳng định availability real-time | Thông điệp nào tránh làm khách hiểu `PENDING` là confirmed? | Giảm cam kết capacity tức thời nhưng có thể tăng workload và giảm trải nghiệm |
 
+## Khung đánh giá lựa chọn — chưa chấm điểm
+
+Không gán điểm số hoặc trọng số khi chưa có ngưỡng chấp nhận được authority thống nhất. Trước tiên dùng các tiêu chí dưới đây để xác định dữ liệu/đánh giá cần có; `Unknown` là khoảng trống cần xử lý, không phải điểm 0 hay `Pass`.
+
+| Tiêu chí | Điều kiện cần làm rõ | Bằng chứng/role cần xác nhận | Trạng thái case hiện tại |
+|---|---|---|---|
+| Capacity correctness | Không vượt giới hạn theo đơn vị, resource và ngoại lệ đã duyệt | Business/Operations xác nhận invariant; Engineering đề xuất cơ chế; QA kiểm chứng scenario | Unknown — policy và capacity unit chưa duyệt |
+| Multi-channel coverage | Tính cả online, điện thoại, tại quầy/walk-in và nguồn liên quan | Data/system owner cung cấp inventory; Operations xác nhận quy trình và nguồn authoritative | Unknown — DR-CAP-01 chưa được data owner chấp nhận |
+| Customer clarity | Khách hiểu request đã nhận, đang chờ hay đã confirmed | Product/Operations review copy và quy trình hỗ trợ | Chưa review |
+| Staff workload | Thời gian tới quyết định, queue aging, ngoại lệ và thao tác thủ công | Operations cung cấp sample có population, period và denominator | Chưa có baseline |
+| Concurrency/recovery | Request đồng thời, retry, timeout, duplicate và partial failure giữ invariant thế nào | Engineering mô tả behavior; QA xác nhận test basis sau khi policy được duyệt | Chưa được xác minh trên hệ thống thật |
+| Privacy/operations readiness | Dữ liệu tối thiểu, quyền truy cập, retention và người theo dõi sự cố | Data owner/Privacy/Security/Operations theo governance | Cần review trước export/pilot |
+
+**Cách dùng:** trước hết xác định tiêu chí bắt buộc và ai có quyền chấp nhận trade-off; sau đó thu evidence cho từng phương án, ghi confidence/limitations; chỉ dùng scoring có trọng số nếu decision authority đồng ý cách chấm và threshold. Hiện case chưa đủ evidence để xếp hạng hay khuyến nghị một policy. Khuyến nghị duy nhất lúc này là thứ tự discovery: xác nhận nguồn/coverage và policy, rồi mới baseline behavior/test oracle.
+
 ## Bằng chứng có thể ủng hộ hoặc bác bỏ phương án không giữ chỗ
 
 ### Có thể ủng hộ phương án này
@@ -72,9 +87,10 @@ Không có sự cố trong log không chứng minh conflict không xảy ra nế
 
 | ID | Nội dung | Owner | Trạng thái hiện tại | Điều kiện để đóng |
 |---|---|---|---|---|
-| DEC-007 | Capacity tính theo đơn vị nào và `PENDING` có giữ chỗ không? | Business owner — xác minh người cụ thể | Open / TBD | Policy, ngoại lệ, effective date, timeout/release được duyệt và QA xác nhận testable |
-| ACT-012 | Xin capacity/occupancy event data đa kênh đã ẩn danh, gồm timestamp và trạng thái | Operations + system owner — xác minh | Open | Data owner xác nhận source, timezone, completeness và khoảng lấy mẫu |
-| ACT-013 | Review concurrency, retry, duplicate request và atomic capacity check | Engineering + QA | Open | Thiết kế và test scenario map tới decision đã approved |
+| DEC-01 (workshop log `DEC-007`) | Capacity tính theo đơn vị nào và `PENDING` có giữ chỗ không? | Business owner — xác minh người cụ thể | Open / TBD | Policy, ngoại lệ, effective date, timeout/release được duyệt và QA xác nhận testable |
+| ACT-012 | Trích xuất thời gian từ lúc nhận request đến staff confirm/reject (theo workshop log) | Operations owner — cần xác nhận | Open | Mẫu đã ẩn danh, period/denominator và định nghĩa event được thống nhất |
+| ACT-013 | Xin capacity/occupancy event data đa kênh đã ẩn danh, gồm timestamp và trạng thái | Operations + system owner — xác minh | Open | Data owner xác nhận source, timezone, completeness và khoảng lấy mẫu |
+| ACT-014 | Review concurrency, retry, duplicate request và atomic capacity check | Engineering + QA | Open | Behavior/test scenarios map tới decision và policy version đã approved |
 
 ## Tác động nếu BRULE-02 được quyết định
 
@@ -93,4 +109,10 @@ Cập nhật đồng bộ các artifact sau khi phê duyệt:
 - [ ] “Request đồng thời”, walk-in buffer, cancellation và timeout được định nghĩa.
 - [ ] Kết quả scenario không bị kể thành số liệu vận hành thật.
 - [ ] Mỗi policy map tới API/process/data/AC/UAT và owner.
+
+## Bài thực hành — trình bày lựa chọn
+
+Trong một bản copy cá nhân của [workbook CR-02](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/CR02-Impact-Analysis-DR-CAP-01.xlsx), thêm một bảng có các cột `Option`, `Must-have`, `Evidence`, `Unknown / caveat`, `Decision owner`, `Status`. Điền ít nhất hai option, nhưng không chấm điểm khi chưa có tiêu chí/threshold được authority xác nhận. Sau đó viết phần tóm tắt 5 câu: quyết định cần có; evidence đã có; evidence thiếu; rủi ro nếu quyết định ngay; next action và owner role.
+
+**Rubric tự review:** không trình bày fixture là dữ liệu thật; tách fact khỏi assumption; ghi rõ mẫu số/khoảng thời gian nếu có metric; không tự nhận quyền phê duyệt; mọi action có deliverable và điều kiện đóng. Bản workbook do trợ lý tạo là mẫu học tập, chưa chứng minh bạn đã tự làm bài.
 

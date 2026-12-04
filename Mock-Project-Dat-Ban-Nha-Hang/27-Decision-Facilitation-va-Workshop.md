@@ -119,7 +119,7 @@ Không tự đặt một thời lượng lấy mẫu hay mức timeout như chí
 
 | ID | Nội dung | Loại | Người quyết định/owner | Trạng thái | Ngày hiệu lực/hạn | Căn cứ/evidence | Artifact bị ảnh hưởng |
 |---|---|---|---|---|---|---|---|
-| DEC-007 | PENDING có giữ capacity không? | Decision | Business owner — cần xác nhận tên | Open/TBD | Chưa chốt | Cần số liệu thời gian staff xử lý và booking đồng thời | BRULE-02, decision table, BPMN, API, SQL, UAT |
+| DEC-01 (workshop label `DEC-007`) | PENDING có giữ capacity không? | Decision | Business owner — cần xác nhận tên | Open/TBD | Chưa chốt | Cần số liệu thời gian staff xử lý và booking đồng thời | BRULE-02, decision table, BPMN, API, SQL, UAT |
 | ACT-012 | Trích xuất thời gian từ lúc nhận request đến staff confirm/reject | Action | Operations owner — cần xác nhận | Open | Trước workshop tiếp theo | Lấy mẫu dữ liệu đã ẩn danh, thống nhất khoảng thời gian và mẫu số | Business case, BRULE-02, timeout policy |
 
 Không ghi tên người hay trạng thái “Approved” nếu họ chưa thật sự đồng ý. Không dùng dữ liệu khách thật trong bài thực hành.

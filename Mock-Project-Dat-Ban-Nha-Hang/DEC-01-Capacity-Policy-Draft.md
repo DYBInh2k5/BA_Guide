@@ -1,6 +1,7 @@
 # DEC-01 — `PENDING` có giữ capacity không?
 
 **Status:** Open — chưa có quyết định được duyệt  
+**Workshop reference:** `DEC-007` trong bài 27 là nhãn buổi workshop cho cùng câu hỏi DEC-01.  
 **Page owner:** Chưa xác định  
 **Decision authority:** Vai trò chủ nhà hàng/Product Owner cần xác nhận  
 **Version:** 0.1 — bản nháp học tập, 2026-11-23  
