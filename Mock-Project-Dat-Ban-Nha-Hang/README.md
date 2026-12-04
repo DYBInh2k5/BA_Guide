@@ -90,6 +90,7 @@ Scenario giả định nhà hàng nhận đặt bàn qua điện thoại và m�
 70. [Lab Power BI trong bài 61](./61-Metric-to-Decision-Brief-Lab.md) — nhập CSV inquiry giả lập, kiểm tra grain/coverage, tạo DAX measures và matrix/slicer; không coi sample 12 case là dữ liệu khách thật.
 71. [Bản workbook CR-02 có dòng EV-07 cho DR-CAP-01](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/CR02-Impact-Analysis-DR-CAP-01.xlsx) và phần thực hành ở [bài 65](./65-Capacity-Data-Request-and-Quality-Checklist.md) — nối request về channel/source/history với impacts I-02/I-05; owner, reviewer và evidence thật còn để trống.
 72. [Workbook DEC-01 Decision Analysis Practice](./outputs/01a1f81d-850b-76e2-a64c-0953c973c53f/DEC-01-Decision-Analysis-Practice.xlsx) — giữ sensitivity fixture và thêm sheet readiness/option analysis có vùng người học tự điền; không chấm điểm hay chọn policy thay authority.
+73. [37-Roleplay-32-Partial-As-Is.drawio](./37-Roleplay-32-Partial-As-Is.drawio) — BPMN partial riêng cho role-play DISC-01/03, có source, message/sequence flow và open handoff; tách biệt gateway của scenario bài 07.
 71. [Lab GitHub Issues cho BA](./64-GitHub-Issues-BA-Change-Control-Lab.md) — tự phân tích Issue #1 CR-01, phân biệt Issue/PR/decision, ghi evidence và giữ trạng thái Open khi chưa có disposition được duyệt.
 
 ## Lộ trình học trong case study

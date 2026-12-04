@@ -152,7 +152,7 @@ Follow-up này không tự gán kết quả “khách mất doanh thu” hay “
 | DISC-04 — Nhân viên nói sổ không ghi giờ gọi hay người phụ trách | Thiếu field được báo cáo; chưa xem sổ thực tế | Reported; chưa xác minh artifact | Nhân viên quản lý sổ; owner vận hành | Xin xem biểu mẫu/trang mẫu được phép; ghi version và ngày; hỏi có kênh ghi khác không |
 | DISC-05 — Sponsor/nhân vật đề xuất “làm app” | App là option, không phải requirement/approval | Proposal; decision còn mở | Sponsor/Product; người phê duyệt scope cần xác định | Xác minh need trước; so sánh no-change, quy trình bàn giao chuẩn hóa, queue/inbox và app; ghi owner cho quyết định |
 
-**Trace sang [BPMN As-Is có annotation](./09-Reservation-As-Is-Annotation-Example.drawio):** DISC-01 nằm trong phạm vi role-play giả lập ở note; DISC-03/DISC-04 liên hệ noteOpenQuestion về ownership/handoff; noteAssumption đánh dấu kiểm tra lịch/gateway hỗ trợ quản lý là giả thuyết. DISC-02 cần đo baseline, không phải một bước quy trình; DISC-05 chuyển sang options analysis, không vẽ thành task BPMN.
+**Trace sang [BPMN partial riêng cho role-play 32](./37-Roleplay-32-Partial-As-Is.drawio):** DISC-01/DISC-03 cung cấp lời kể mô phỏng về Facebook message/sổ và điểm ownership/handoff còn mở. Không dùng gateway “cần quản lý hỗ trợ” từ sơ đồ bài 07 như thể nó phát sinh trong role-play này. DISC-02 cần đo baseline, không phải một bước quy trình; DISC-05 chuyển sang options analysis, không vẽ thành task BPMN. [Sơ đồ 09 có annotation](./09-Reservation-As-Is-Annotation-Example.drawio) thuộc scenario bài 07 và chỉ tham khảo riêng scenario đó.
 
 
 ### Chuyển sang công cụ

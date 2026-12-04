@@ -10,7 +10,9 @@ System context trả lời **ai/điều gì tương tác với hệ thống và 
 - [Bài BPMN](./09-BPMN-Modeling-Lesson.md)
 - [Role-play phỏng vấn giả lập](./32-Stakeholder-Interview-Roleplay.md)
 
-Đây đều là tài liệu học tập trong một scenario hư cấu. Role-play chỉ cung cấp lời kể mô phỏng: nhân viên đọc tin nhắn, ghi yêu cầu vào sổ, kỳ vọng ca trưởng xác nhận; có trường hợp khách tới khi trạng thái chưa rõ. Chưa có quy trình thật được khảo sát hoặc xác nhận.
+Đây đều là tài liệu học tập trong một scenario hư cấu. Role-play 32 chỉ cung cấp lời kể mô phỏng: Facebook request được ghi vào sổ; ca sau xem tin nhắn/sổ nhưng không biết chắc tin chưa trả lời có thể đã được ca trước gọi khách. Chưa có quy trình thật được khảo sát hoặc xác nhận.
+
+**Không trộn scenario:** `09-Reservation-As-Is.drawio` và bản annotation của nó chứa flow/gateway từ bài 07. Nếu dùng làm vỏ bố cục, hãy xóa các process elements không được role-play 32 hỗ trợ trước khi dựng lại. Có thể bắt đầu từ trang trắng. [Sơ đồ partial riêng cho role-play 32](./37-Roleplay-32-Partial-As-Is.drawio) là ví dụ tham khảo để review, không phải artifact cá nhân.
 
 ## Bài học trọng tâm: không suy diễn phần nối giữa hai sự kiện
 
@@ -25,10 +27,10 @@ Nếu brief cho biết “lễ tân ghi request vào sổ” và “ca trưởng
 
 ## Thực hành trong diagrams.net
 
-1. Tạo bản làm việc từ `09-Reservation-As-Is.drawio`; không ghi đè bản mẫu. Đặt tên có ngày/version.
+1. Tạo sơ đồ mới trong diagrams.net hoặc bản copy riêng; không ghi đè file mẫu. Nếu sao chép `09-Reservation-As-Is.drawio`, trước tiên xóa toàn bộ task/gateway/sequence flow của bài 07; giữ lại pool/lane chỉ khi chúng phù hợp. Đặt tên có ngày/version.
 2. Dựng pool **Nhà hàng** với lane **Lễ tân**. Có thể đặt pool **Khách hàng** để thể hiện message gửi đến, nhưng chỉ thêm hoạt động khách nếu brief hỗ trợ.
 3. Trong lane Lễ tân, mô hình hóa tối thiểu phần được lời kể hỗ trợ: message/request đến → đọc tin nhắn → ghi vào sổ.
-4. Dùng annotation `Nguồn: RP-01, role-play mô phỏng; chưa xác minh thực địa` cạnh hai task.
+4. Dùng annotation `Nguồn: role-play 32, DISC-01/DISC-03 (reported, mô phỏng; chưa xác minh thực địa)` cạnh các task.
 5. Dừng sequence flow tại điểm chưa biết. Thêm annotation hoặc note: `Open question: ai nhận ownership sau khi ghi? Ca trưởng có thực sự nhận/duyệt không?`
 6. Không thêm gateway “Cần quản lý duyệt?” cho tới khi biết điều kiện rẽ nhánh và người quyết định. Không thêm nhánh timeout/SLA vì chưa có dữ kiện.
 7. Vẽ message flow từ pool khách tới pool nhà hàng nếu biểu diễn hai participant; message flow dùng nét đứt và nối giữa pools. Sequence flow dùng nét liền và chỉ nối elements trong cùng pool.
