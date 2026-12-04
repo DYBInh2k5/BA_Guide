@@ -2,22 +2,21 @@
 
 ## Mục đích và giới hạn
 
-Tài liệu này là **storyboard** để luyện trình bày case study khi phỏng vấn. Đã có [deck Figma Slides bản nháp](https://www.figma.com/slides/krV104F5r4J0nAtzKvZ), do trợ lý tạo. Viewer được kiểm tra trực quan ngày 23-11-2026: có 9 slide, slide 9 đang trắng; một số chữ phụ ở slide 2, 3 và 7 có tương phản thấp ở mức zoom 35%. Cần xóa slide trắng và tăng độ tương phản/cỡ chữ trước khi dùng deck; chưa thể sửa trực tiếp khi Figma edit connection chưa được xác nhận. Mọi stakeholder, vấn đề, dữ liệu và quyết định trong dự án đặt bàn đều là giả lập; deck do trợ lý chuẩn bị không chứng minh người học tự thực hiện. Trước khi dùng khi ứng tuyển, thay ví dụ bằng artifact bạn đã tự sửa, tự chạy và có thể giải thích.
+Tài liệu này là **storyboard** để luyện trình bày case study khi phỏng vấn. Deck mới [BA Portfolio — Reservation Case Study Template](https://www.figma.com/slides/stRLPCYlJosQrHDzOmNfKd) có 6 slide; nội dung đã được điền và screenshot cả 6 slide được kiểm tra ngày 04-12-2026. Slide 4–6 có speaker notes; ô evidence cá nhân vẫn để trống. Deck cũ tại URL trước không còn là bản tham chiếu hiện hành. Mọi stakeholder, vấn đề, dữ liệu và quyết định trong dự án đặt bàn đều là giả lập; deck do trợ lý chuẩn bị không chứng minh người học tự thực hiện. Trước khi dùng khi ứng tuyển, tạo bản sao, thay phần evidence bằng artifact bạn đã tự sửa/tự chạy, và chỉ trình bày nội dung bạn giải thích được.
 
 **Đối tượng:** người phỏng vấn BA/BA Lead. **Thời lượng:** 5 phút trình bày + phần hỏi đáp. **Mục tiêu:** thể hiện cách tư duy, truy vết và nhận diện giới hạn, không tuyên bố kết quả kinh doanh.
 
 
 ## Bài thực hành Figma: sửa deck và tự QA
 
-Dùng deck Figma Slides ở trên làm **bản tham khảo do trợ lý tạo**. Tạo một bản sao trong workspace của bạn để thực hành; không ghi nhận bản gốc là sản phẩm cá nhân.
+Dùng deck Figma Slides 6 slide ở trên làm **bản tham khảo do trợ lý tạo**. Tạo một bản sao trong workspace của bạn để thực hành; không ghi nhận bản gốc là sản phẩm cá nhân.
 
-1. Xóa slide 9 đang để trắng; giữ lại 8 slide có nội dung.
-2. Sửa chữ phụ trên slide 2, 3 và 7: tăng cỡ chữ và độ tương phản để đọc được khi trình chiếu. Giữ nội dung trung thực, không biến giả thuyết thành dữ kiện.
-3. Cá nhân hóa ít nhất một slide bằng artifact hoặc phân tích do chính bạn làm. Gắn nhãn dữ liệu giả lập và ghi rõ quyết định nào còn mở.
-4. Trình chiếu lại toàn deck và kiểm tra: đủ 8 slide, không còn trang trắng, không tràn/cắt chữ, thứ bậc tiêu đề nhất quán, chữ phụ đọc được ở chế độ trình chiếu hoặc mức zoom 35%.
-5. Lưu liên kết bản sao hoặc file export, ảnh chụp trước/sau, và ghi 3–5 dòng về thay đổi cùng lý do thiết kế.
+1. Đọc 6 slide và speaker notes; chọn một claim, tìm artifact/nguồn nào có thể chứng minh claim đó.
+2. Cá nhân hóa ít nhất một slide bằng artifact hoặc phân tích do chính bạn làm. Gắn nhãn dữ liệu giả lập và ghi rõ quyết định nào còn mở; giữ các ô evidence trống nếu chưa có bằng chứng.
+3. Trình chiếu lại bản sao và kiểm tra: đủ 6 slide, không tràn/cắt chữ, thứ bậc tiêu đề nhất quán, chữ phụ đọc được ở chế độ trình chiếu.
+4. Lưu liên kết bản sao hoặc file export, ảnh chụp phần bạn chỉnh, và ghi 3–5 dòng về thay đổi, nguồn evidence cùng giới hạn.
 
-**Tiêu chí hoàn tất:** người khác mở được bản của bạn, đọc được nội dung, thấy rõ đâu là giả lập, và bạn có thể giải thích ít nhất một trade-off. Chỉ tự chấm kỹ năng sau khi artifact cá nhân đã được tạo; khi gửi lại, mình sẽ review theo checklist này.
+**Tiêu chí hoàn tất:** người khác mở được bản sao, đọc được nội dung, thấy rõ đâu là giả lập, và bạn có thể giải thích ít nhất một trade-off bằng artifact/source. Chỉ tự chấm kỹ năng sau khi artifact cá nhân đã được tạo; khi gửi lại, mình sẽ review theo checklist này.
 ## Slide 1 — Case study đặt bàn nhà hàng
 
 **Thời lượng:** 20 giây
