@@ -107,6 +107,40 @@ Chỉ đưa vào model thông tin mà organization cho phép. Không nhập PII 
 4. Tạo một change impact summary cho CR-01, đối chiếu RTM trước khi chấp nhận.
 5. Lưu prompt, câu trả lời đã ẩn danh, reviewer note và corrected artifact như evidence học tập.
 
+### Mini lab — dùng AI review AC, không để AI tự chốt policy
+
+AC draft cần review:
+
+```gherkin
+Given một booking đang PENDING
+When nhân viên xác nhận booking
+Then hệ thống gửi thông báo ngay lập tức cho khách
+```
+
+Hãy đưa AC draft và source liên quan đã được phép dùng vào AI với prompt chỉ yêu cầu **phát hiện ambiguity/testability gaps**:
+
+```text
+Bạn là reviewer requirements cho case study giả lập. Không viết lại AC và không tự đặt policy.
+Với từng vấn đề, trích đúng cụm từ trong AC, phân loại gap, hỏi câu làm rõ trung lập,
+nêu role/source có thể xác nhận, và ghi test nào chưa thể viết khi thiếu câu trả lời.
+Kiểm tra actor/authorization, trạng thái đầu và transition, nghĩa của “ngay lập tức”,
+kênh/recipient/consent, định nghĩa “gửi”, lỗi/timeout/retry, duplicate và trạng thái booking.
+Nếu source không có câu trả lời, ghi OPEN/TBD; không tự thêm số giây, provider, status code hoặc business rule.
+```
+
+### Cách BA review output
+
+| Cụm từ cần soi | Gap mà AI có thể gợi ý | BA cần kiểm tra |
+|---|---|---|
+| “nhân viên xác nhận” | Actor/quyền và điều kiện trạng thái chưa rõ | Role matrix/transition rule có được authority duyệt không? |
+| “ngay lập tức” | Không có ngưỡng đo hoặc event bắt đầu/kết thúc | Product/Operations định nghĩa outcome; Engineering xác nhận điểm đo/khả thi. Không tự chọn số giây. |
+| “gửi thông báo” | Chưa rõ channel, recipient, consent, “queued/accepted/delivered” | Approved notification policy/API contract nào làm oracle? |
+| lỗi, timeout, retry | Hành vi chưa mô tả; timeout có thể tạo trạng thái không rõ | Cần reliability/idempotency/failure decision và test riêng; không suy ra booking rollback. |
+
+Bảng trên là checklist review, không phải đáp án policy. Sau khi đối chiếu source, bạn có thể chỉnh AC theo outcome đã duyệt hoặc để `Draft/Blocked` với owner/action. Không đánh dấu AC “testable” chỉ vì AI đã sinh ra nhiều test case; mỗi expected vẫn cần oracle.
+
+**Bằng chứng học tập:** lưu prompt, output đã đánh dấu chấp nhận/bác bỏ, AC do bạn tự sửa, source dùng để sửa và lý do. Bản AI draft do trợ lý tạo không tính là evidence năng lực cá nhân.
+
 ## Worked lab — phân tích phỏng vấn bằng AI
 
 Dùng đoạn role-play giả lập trong [bài 48](./48-Stakeholder-Interview-Change-Request-Practice.md). Nội dung này là lời thoại do trợ lý soạn để học, không phải evidence stakeholder thật:
