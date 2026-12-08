@@ -137,6 +137,20 @@ Quyết định go/no-go/defer:
 Decision maker + ngày + điều kiện:
 ```
 
+### Worked readiness example — API-03 mock run
+
+Ví dụ này dùng lần chạy mock của trợ lý ngày 2026-12-08. Nó là mẫu cách tổng hợp evidence, không phải sign-off, quyết định của stakeholder hoặc evidence năng lực cá nhân.
+
+| Gate / item | Trạng thái | Căn cứ và giới hạn |
+|---|---|---|
+| API-03 test basis | `Pass against mock test basis` | HTTP `409 SLOT_UNAVAILABLE`; hai assertion pass; GET trước/sau giữ cùng 4 sample reservation code. Chỉ kiểm tra case 12 khách vượt sức chứa fixture và không quan sát thấy record mới sau 409. |
+| Policy capacity | `Blocked / Open decision` | DEC-01 chưa có authority disposition. Party size 12 không phân biệt giả thuyết PENDING có giữ chỗ hay không; UAT-05 party size 5 mới tách được hai counterfactual trong fixture. |
+| Overall UAT acceptance | `Not ready for sign-off` | API-03 không thay thế UAT cho policy đã duyệt, UX, role/permission, lịch mở cửa, concurrency hoặc các AC còn thiếu. Business approver chưa ghi quyết định. |
+| Release readiness | `Not assessed` | Đây là mock học tập chạy in-memory với header staff giả; chưa có review production về security, persistence, monitoring, support, rollback hay vận hành. |
+| Benefit review | `Not run` | Chưa có production baseline hoặc denominator đã xác nhận để kết luận outcome hay lợi ích. |
+
+**Khuyến nghị BA cho case học tập:** tiếp tục discovery và xin decision owner xác nhận policy capacity; giữ riêng API test result với business acceptance. Chưa đề xuất go-live hoặc ghi benefit achieved. Đây là khuyến nghị trong fixture, không phải quyết định release.
+
 BA tổng hợp và khuyến nghị dựa trên evidence. BA không ký thay business owner, QA, Security hoặc Operations.
 
 ## Handoff bằng công cụ
