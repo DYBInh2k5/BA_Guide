@@ -99,10 +99,11 @@ Need · Draft: khách cần biết yêu cầu đã được nhận, chưa phải
 - **DEC-01:** `PENDING` có giữ capacity không, trong bao lâu, ai có quyền chốt? Cần Product/Operations xác nhận.
 - **AUTHZ-01:** ai được xem hoặc đổi trạng thái? Cần Product cùng Security/Engineering xác nhận; mock chưa mô hình hóa user thiếu quyền.
 - **Pilot:** chốt outcome, guardrails, nguồn actual, owner và điều kiện dừng với Sponsor/Operations/Data.
+- **Worked example — readiness gate (assistant-run mock, không phải evidence cá nhân):** API-03 trả `409 SLOT_UNAVAILABLE` và assertion của Postman đạt trên mock. Tuy vậy, party size 12 vượt cả hai cách diễn giải capacity đang tranh luận nên kết quả không phân biệt được policy `PENDING`. Vì policy còn mở, **UAT sign-off chưa sẵn sàng**; **release readiness chưa được đánh giá**; **benefit review chưa chạy**. Khuyến nghị: tiếp tục discovery, chốt policy với owner rồi chạy UAT phân biệt được các phương án; chưa có căn cứ go-live hay claim benefit.
 - **Evidence của bạn:** artifact/link/version, ngày và phần việc tự làm, source/decision, actual/verdict hoặc `Not run/Blocked`, giới hạn và bước tiếp theo.
 - Đây là case giả lập và template do trợ lý tạo; chưa có khách hàng thật, production release hay outcome xác nhận.
 
-**Lời nói:** “Các quyết định capacity và authorization vẫn mở; tôi ghi rõ người cần xác nhận thay vì tự đặt policy. Đây là bộ khung học tập, không phải kết quả dự án thật. Tôi chỉ ghi kỹ năng sau khi tự tạo artifact hoặc tự chạy lab và lưu được evidence. Phần này trong bản sao của bạn sẽ còn trống cho tới khi có bằng chứng thật.”
+**Lời nói:** “API-03 pass chỉ cho biết assertion khớp với phản hồi của mock; request 12 chỗ không phân biệt được policy capacity nào đúng. Vì thế tôi chưa khuyến nghị go-live, UAT chưa sẵn sàng ký, release readiness chưa được đánh giá và benefit chưa được review. Bước tiếp theo là xin owner chốt policy rồi thiết kế UAT có khả năng phân biệt. Các quyết định capacity và authorization vẫn mở; phần evidence cá nhân tiếp tục để trống cho tới khi bạn tự làm và lưu bằng chứng.”
 
 ## Chuẩn bị trước khi trình bày
 
