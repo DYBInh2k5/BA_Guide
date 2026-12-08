@@ -83,6 +83,8 @@ Sau khi authority xác nhận ma trận, mỗi ô liên quan thành test scenari
 
 **Mẫu execution API-03 do trợ lý chạy — không phải evidence người học:** Trên một mock process mới, `GET /api/reservations?date=2026-12-05` trả `200` với 4 sample reservation code. `POST` request 12 khách vào slot 19:00 trả `409 SLOT_UNAVAILABLE`, `availableSeats=4`; hai Postman assertions pass dù CLI exit code là `1` do HTTP 4xx. `GET` danh sách lần nữa trả `200`, vẫn 4 code như trước. Điều này xác nhận trong lần chạy mock này không quan sát thấy reservation mới sau response 409. Nó không chứng minh capacity policy đã được business duyệt hoặc concurrency behavior của production. Run date 2026-12-08, Node.js 22.20.0, Postman CLI 1.93.0.
 
+**Giới hạn thiết kế của API-03:** request 12 khách không phân biệt được hai giả thuyết về `PENDING`. Với capacity 10, fixture có 2 ghế `CONFIRMED` và 4 ghế `PENDING`: mock hiện tại còn 4 chỗ; nếu chỉ `CONFIRMED` giữ chỗ thì counterfactual còn 8 chỗ. Request 12 vẫn vượt cả hai mức nên vẫn có thể nhận `409`. Để quan sát khác biệt giữa hai policy candidate, UAT-05 dùng party size 5: lớn hơn 4 nhưng không lớn hơn 8. UAT-05 vẫn `Blocked` cho verdict nghiệp vụ đến khi decision owner duyệt policy; request 12 chỉ là case quá capacity chung.
+
 ## Phân loại lỗi
 
 Nếu không có HTTP response, ghi `Blocked / environment` và kiểm tra server/port trước. Nếu có HTTP 4xx/5xx, đó là response để phân tích; không tự động gọi là lỗi kết nối. Nếu HTTP trả đúng nhánh mock nhưng test basis nghiệp vụ chưa được chốt, lưu observation và mở decision, không tự đặt expected policy.
