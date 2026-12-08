@@ -219,6 +219,7 @@ Need (draft): khách cần biết request đã được nhận và đang ở tr�
 - `DEC-01`: `PENDING` có giữ capacity không, trong thời hạn nào, ai có thẩm quyền chốt?
 - `AUTHZ-01`: role nào được xem/confirm/reject? Mock hiện chưa mô hình hóa nhân viên đã đăng nhập nhưng thiếu permission.
 - Pilot (nếu có): outcome/guardrail, owner, nguồn actual và điều kiện dừng cần được xác định trước.
+- **Readiness gate — worked example do trợ lý chạy trên mock:** API-03 trả `409 SLOT_UNAVAILABLE` và Postman assertion đạt. Request party size 12 vượt cả hai cách diễn giải capacity nên không phân biệt được policy `PENDING`. UAT chưa sẵn sàng sign-off; release readiness chưa được đánh giá; benefit review chưa chạy. Tiếp tục discovery, chốt policy với owner và thiết kế lại test có khả năng phân biệt; chưa có căn cứ go-live/claim benefit. Đây không phải evidence cá nhân.
 
 **Ô evidence để người học tự điền:**
 
@@ -232,4 +233,4 @@ Giới hạn và điều tôi sẽ làm tiếp:
 
 Để trống ô evidence tới khi người học tự tạo artifact hoặc tự chạy lab. Không dùng slide mẫu, số liệu seed, hay output do trợ lý tạo để tự nhận kỹ năng cá nhân.
 
-**Lời nói:** “Tôi chỉ nhận phần mình đã trực tiếp làm và có thể mở bằng chứng. Các quyết định policy còn mở được ghi rõ owner cần xác nhận; kết quả mock không đại diện nhà hàng thật.”
+**Lời nói:** “API assertion pass trên mock không đồng nghĩa nghiệp vụ đã được UAT sign-off hay đủ điều kiện release. Request 12 không phân biệt được policy capacity, nên cần owner quyết định và một test có tính phân biệt. Tôi chỉ nhận phần mình đã trực tiếp làm và có thể mở bằng chứng; output mock không đại diện nhà hàng thật.”
