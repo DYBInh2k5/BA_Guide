@@ -172,6 +172,7 @@ Bài tiếp theo sau BPMN: [từ quy trình đến yêu cầu có thể kiểm c
 - [Workbook thực hành C-02](./outputs/priority-practice-20261123/Backlog-Priority-Practice.xlsx): bản mẫu còn trống để người học tự điền.
 - [GitHub Issue #2 — CR-02 auto-confirm](https://github.com/DYBInh2k5/BA_Guide/issues/2): bài lab change control nối decision brief BRULE-02, SQL fixture và traceability; giữ Under discovery cho tới khi có evidence và authority.
 - [65 — Phiếu yêu cầu dữ liệu capacity](./65-Capacity-Data-Request-and-Quality-Checklist.md): xác định scope, data dictionary ứng viên, quality checks, metric và điều kiện evidence trước khi đề xuất policy.
+- [66 — Từ change request đến backlog và kiểm thử có truy vết](./66-Backlog-to-Acceptance-Traceability-Workshop.md): chẻ CR-02 thành discovery/decision/story/AC, ghi dependency, readiness và trace tới UAT mà không biến policy Open thành baseline.
 
 ### Thực hành analytics bằng Excel
 
